@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T12:32:49+00:00",
+  "generated_at": "2026-11-28T20:33:02+00:00",
   "teams": {
     "geese": {
       "name": "FPL Geese",
@@ -6230,10 +6230,10 @@
     "fixtures": [
       {
         "geese_player": "Max",
-        "geese_score": 2,
+        "geese_score": 27,
         "bbbsas_player": "Tommi",
-        "bbbsas_score": 2,
-        "leader": "Level",
+        "bbbsas_score": 24,
+        "leader": "FPL Geese",
         "detail": {
           "shared_count": 8,
           "same_captain": true,
@@ -6243,10 +6243,10 @@
               "name": "Calvert-Lewin",
               "team": "LEE",
               "pos": "FWD",
-              "points": 0,
+              "points": 7,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 14
             },
             "differentials": [
               {
@@ -6254,7 +6254,16 @@
                 "name": "Muharemović",
                 "team": "LEE",
                 "pos": "DEF",
-                "points": 0,
+                "points": 8,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 427,
+                "name": "Mbeumo",
+                "team": "MUN",
+                "pos": "MID",
+                "points": 1,
                 "playing": true,
                 "multiplier": 1
               },
@@ -6266,18 +6275,9 @@
                 "points": 0,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 427,
-                "name": "Mbeumo",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 0,
+            "diff_points": 9,
             "chip": null,
             "bench_points": 0,
             "hit": 0
@@ -6288,10 +6288,10 @@
               "name": "Calvert-Lewin",
               "team": "LEE",
               "pos": "FWD",
-              "points": 0,
+              "points": 7,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 14
             },
             "differentials": [
               {
@@ -6299,7 +6299,7 @@
                 "name": "Justin",
                 "team": "LEE",
                 "pos": "DEF",
-                "points": 0,
+                "points": 6,
                 "playing": true,
                 "multiplier": 1
               },
@@ -6322,7 +6322,7 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 0,
+            "diff_points": 6,
             "chip": null,
             "bench_points": 0,
             "hit": 0
@@ -6331,9 +6331,9 @@
       },
       {
         "geese_player": "Phil",
-        "geese_score": 13,
+        "geese_score": 30,
         "bbbsas_player": "Pat",
-        "bbbsas_score": 17,
+        "bbbsas_score": 33,
         "leader": "Big Ben Brexit Sauce Appreciation Society",
         "detail": {
           "shared_count": 7,
@@ -6344,12 +6344,21 @@
               "name": "B.Fernandes",
               "team": "MUN",
               "pos": "MID",
-              "points": 0,
+              "points": 4,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 8
             },
             "differentials": [
+              {
+                "id": 426,
+                "name": "B.Fernandes",
+                "team": "MUN",
+                "pos": "MID",
+                "points": 4,
+                "playing": true,
+                "multiplier": 2
+              },
               {
                 "id": 384,
                 "name": "Donnarumma",
@@ -6369,15 +6378,6 @@
                 "multiplier": 1
               },
               {
-                "id": 426,
-                "name": "B.Fernandes",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 2
-              },
-              {
                 "id": 411,
                 "name": "Haaland",
                 "team": "MCI",
@@ -6387,7 +6387,7 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 0,
+            "diff_points": 8,
             "chip": null,
             "bench_points": 2,
             "hit": 0
@@ -6398,10 +6398,10 @@
               "name": "Calvert-Lewin",
               "team": "LEE",
               "pos": "FWD",
-              "points": 0,
+              "points": 7,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 14
             },
             "differentials": [
               {
@@ -6450,9 +6450,9 @@
       },
       {
         "geese_player": "Dorian",
-        "geese_score": 0,
+        "geese_score": 16,
         "bbbsas_player": "Tej",
-        "bbbsas_score": 2,
+        "bbbsas_score": 27,
         "leader": "Big Ben Brexit Sauce Appreciation Society",
         "detail": {
           "shared_count": 6,
@@ -6463,10 +6463,10 @@
               "name": "Calvert-Lewin",
               "team": "LEE",
               "pos": "FWD",
-              "points": 0,
+              "points": 7,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 14
             },
             "differentials": [
               {
@@ -6526,18 +6526,36 @@
               "name": "Calvert-Lewin",
               "team": "LEE",
               "pos": "FWD",
-              "points": 0,
+              "points": 7,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 14
             },
             "differentials": [
+              {
+                "id": 334,
+                "name": "Muharemović",
+                "team": "LEE",
+                "pos": "DEF",
+                "points": 8,
+                "playing": true,
+                "multiplier": 1
+              },
               {
                 "id": 40,
                 "name": "Rogers",
                 "team": "CHE",
                 "pos": "MID",
                 "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 427,
+                "name": "Mbeumo",
+                "team": "MUN",
+                "pos": "MID",
+                "points": 1,
                 "playing": true,
                 "multiplier": 1
               },
@@ -6551,15 +6569,6 @@
                 "multiplier": 1
               },
               {
-                "id": 334,
-                "name": "Muharemović",
-                "team": "LEE",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
                 "id": 504,
                 "name": "Vuskovic",
                 "team": "BHA",
@@ -6567,18 +6576,9 @@
                 "points": 0,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 427,
-                "name": "Mbeumo",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 2,
+            "diff_points": 11,
             "chip": null,
             "bench_points": 2,
             "hit": 0
@@ -6587,9 +6587,9 @@
       },
       {
         "geese_player": "Torsten",
-        "geese_score": 17,
+        "geese_score": 27,
         "bbbsas_player": "Frej",
-        "bbbsas_score": 17,
+        "bbbsas_score": 27,
         "leader": "Level",
         "detail": {
           "shared_count": 8,
@@ -6607,19 +6607,19 @@
             },
             "differentials": [
               {
-                "id": 109,
-                "name": "Verbruggen",
-                "team": "BHA",
-                "pos": "GKP",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
                 "id": 334,
                 "name": "Muharemović",
                 "team": "LEE",
                 "pos": "DEF",
+                "points": 8,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 109,
+                "name": "Verbruggen",
+                "team": "BHA",
+                "pos": "GKP",
                 "points": 0,
                 "playing": true,
                 "multiplier": 1
@@ -6634,7 +6634,7 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 0,
+            "diff_points": 8,
             "chip": null,
             "bench_points": 0,
             "hit": 0
@@ -6645,26 +6645,26 @@
               "name": "N.Jackson",
               "team": "AVL",
               "pos": "FWD",
-              "points": 0,
+              "points": 2,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 4
             },
             "differentials": [
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
               {
                 "id": 332,
                 "name": "Justin",
                 "team": "LEE",
                 "pos": "DEF",
+                "points": 6,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 1,
+                "name": "Raya",
+                "team": "ARS",
+                "pos": "GKP",
                 "points": 0,
                 "playing": true,
                 "multiplier": 1
@@ -6679,7 +6679,7 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 0,
+            "diff_points": 6,
             "chip": null,
             "bench_points": 0,
             "hit": 0
@@ -6687,8 +6687,8 @@
         }
       }
     ],
-    "provisional_geese": 0,
+    "provisional_geese": 1,
     "provisional_bbbsas": 2,
-    "provisional_score": "0–2"
+    "provisional_score": "1–2"
   }
 }

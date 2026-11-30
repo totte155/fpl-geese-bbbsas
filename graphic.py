@@ -87,14 +87,74 @@ def records_strip(d, gw):
         rows = S.ranked(d, rec, side)
         tot = (f"{sum(r['w'] for r in rows)}-{sum(r['d'] for r in rows)}"
                f"-{sum(r['l'] for r in rows)}")
+        # Numbered 1-4 within the team, ranked on wins, then fewest losses,
+        # then total FPL points.
         body = "".join(
-            f'<div class="rr"><span class="rn">{r["name"]}</span>'
+            f'<div class="rr"><span class="rk" style="color:{col}">{i}</span>'
+            f'<span class="rn">{r["name"]}</span>'
             f'<span class="rw">{r["w"]}-{r["d"]}-{r["l"]}</span></div>'
-            for r in rows)
+            for i, r in enumerate(rows, 1))
         cols.append(f'<div class="rcol" style="border-top:3px solid {col}">'
                     f'<div class="rhead"><span style="color:{col}">{name}</span>'
                     f'<span style="color:{col}">{tot}</span></div>{body}</div>')
     return "".join(cols)
+
+
+def race_chart(d, gw, w=968, h=240):
+    """Cumulative H2H points across every completed gameweek up to this one.
+
+    Hand-drawn SVG so the graphic has no chart library to load — the headless
+    browser renders it exactly as written.
+    """
+    rows = [g for g in S.completed(d) if g["gw"] <= gw["gw"]]
+    if len(rows) < 2:
+        return ""                      # a single point is not a trend
+
+    padL, padR, padT, padB = 42, 16, 16, 30
+    top = max(2, rows[-1]["cum_geese"], rows[-1]["cum_bbbsas"])
+    n = len(rows)
+    x = lambda i: padL + (i / (n - 1)) * (w - padL - padR)      # noqa: E731
+    y = lambda v: padT + (1 - v / top) * (h - padT - padB)      # noqa: E731
+
+    step = max(1, -(-top // 4))        # about four gridlines, integer spacing
+    grid = ""
+    for v in range(0, top + 1, step):
+        gy = y(v)
+        grid += (f'<line x1="{padL}" y1="{gy:.1f}" x2="{w - padR}" y2="{gy:.1f}" '
+                 f'stroke="{LINE}" stroke-width="1"/>'
+                 f'<text x="{padL - 10}" y="{gy + 7:.1f}" text-anchor="end" '
+                 f'fill="{MUTED}" font-size="17" font-family="Inter,sans-serif">{v}</text>')
+
+    every = 1 if n <= 12 else 2
+    labels = "".join(
+        f'<text x="{x(i):.1f}" y="{h - 6}" text-anchor="middle" fill="{MUTED}" '
+        f'font-size="17" font-family="Inter,sans-serif">{r["gw"]}</text>'
+        for i, r in enumerate(rows) if i % every == 0 or i == n - 1)
+
+    def series(key, colour):
+        pts = " ".join(f"{x(i):.1f},{y(r[key]):.1f}" for i, r in enumerate(rows))
+        end = rows[-1][key]
+        return (f'<polyline points="{pts}" fill="none" stroke="{colour}" '
+                f'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<circle cx="{x(n - 1):.1f}" cy="{y(end):.1f}" r="8" fill="{colour}" '
+                f'stroke="{PANEL}" stroke-width="3"/>')
+
+    return f'''
+      <div class="chart">
+        <div class="chart-head">
+          <span class="ctitle">How the lead has moved</span>
+          <span class="clegend">
+            <i style="background:{GEESE}"></i>FPL Geese
+            <i style="background:{SAUCE};margin-left:20px"></i>Big Brexit Sauce
+          </span>
+        </div>
+        <svg viewBox="0 0 {w} {h}" width="100%" role="img"
+             aria-label="Cumulative head-to-head points by gameweek">
+          {grid}{labels}
+          {series("cum_bbbsas", SAUCE)}
+          {series("cum_geese", GEESE)}
+        </svg>
+      </div>'''
 
 
 def build_html(d, gw):
@@ -109,16 +169,17 @@ def build_html(d, gw):
         for k, v in awards_of(d, gw))
 
     g_tot, b_tot = gw["cum_geese"], gw["cum_bbbsas"]
-    lead = ("Level" if g_tot == b_tot else
-            f"FPL Geese lead by {g_tot - b_tot}" if g_tot > b_tot
-            else f"Big Brexit Sauce lead by {b_tot - g_tot}")
+    lead = ("All square" if g_tot == b_tot else
+            f"FPL Geese by {g_tot - b_tot}" if g_tot > b_tot
+            else f"Big Brexit Sauce by {b_tot - g_tot}")
+    lead_colour = (MUTED if g_tot == b_tot else GEESE if g_tot > b_tot else SAUCE)
 
     return f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{{box-sizing:border-box;margin:0}}
-  body{{width:{W}px;height:{H}px;background:
+  body{{width:{W}px;min-height:{H}px;background:
       radial-gradient(900px 420px at 50% -8%,#1b2a49 0%,transparent 62%),{INK};
     font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:{TEXT};padding:54px 56px;display:flex;
     flex-direction:column;-webkit-font-smoothing:antialiased}}
@@ -156,7 +217,18 @@ def build_html(d, gw):
   .half.l i{{background:{GEESE};border-radius:4px 0 0 4px}}
   .half.r i{{background:{SAUCE};border-radius:0 4px 4px 0}}
 
-  .recs{{margin-top:34px;display:flex;gap:16px}}
+  .chart{{margin-top:30px;background:{PANEL};border:1px solid {LINE};
+    border-radius:16px;padding:18px 22px 10px}}
+  .chart-head{{display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;margin-bottom:8px}}
+  .ctitle{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:700;font-size:23px;letter-spacing:.08em;text-transform:uppercase;
+    color:{MUTED}}}
+  .clegend{{font-size:19px;color:{MUTED};display:flex;align-items:center}}
+  .clegend i{{display:inline-block;width:20px;height:4px;border-radius:2px;
+    margin-right:8px}}
+
+  .recs{{margin-top:22px;display:flex;gap:16px}}
   .rcol{{flex:1;background:{PANEL};border:1px solid {LINE};border-radius:16px;
     padding:16px 20px 10px}}
   .rhead{{display:flex;justify-content:space-between;align-items:baseline;
@@ -166,7 +238,9 @@ def build_html(d, gw):
   .rr{{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
     border-bottom:1px solid rgba(38,50,76,.55);font-size:25px}}
   .rr:last-child{{border-bottom:none}}
-  .rn{{font-weight:600}}
+  .rk{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;
+    font-size:22px;width:26px;flex:0 0 auto;opacity:.75}}
+  .rn{{font-weight:600;flex:1}}
   .rw{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;
     font-size:28px;font-variant-numeric:tabular-nums;color:{MUTED}}}
 
@@ -177,11 +251,23 @@ def build_html(d, gw):
     text-transform:uppercase;font-size:17px;color:{MUTED}}}
   .aw .v{{font-size:27px;font-weight:700}}
 
-  .foot{{margin-top:22px;padding-top:20px;border-top:1px solid {LINE};
-    display:flex;align-items:center;justify-content:space-between}}
-  .foot .season{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:40px;
-    font-variant-numeric:tabular-nums}}
-  .foot .lead{{font-size:23px;color:{MUTED};font-weight:500}}
+  /* The running season score — the number people actually care about, so it
+     gets its own band rather than a footnote. */
+  .seasonband{{margin-top:24px;display:flex;align-items:center;gap:26px;
+    padding:20px 28px;border-radius:18px;background:{PANEL};
+    border:1px solid {LINE};border-left:5px solid {lead_colour}}}
+  .sb-label{{display:flex;flex-direction:column;gap:3px;
+    font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;
+    font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:{MUTED}}}
+  .sb-label span{{font-family:Inter,sans-serif;font-size:16px;font-weight:500;
+    letter-spacing:.04em;text-transform:none;opacity:.8}}
+  .sb-score{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:800;font-size:82px;line-height:.9;font-variant-numeric:tabular-nums;
+    margin-left:auto}}
+  .sb-dash{{color:{MUTED};margin:0 10px}}
+  .sb-lead{{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:700;font-size:28px;letter-spacing:.04em;text-align:right;
+    max-width:260px;line-height:1.15}}
   .sw{{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:9px;
     vertical-align:-1px}}
 </style></head>
@@ -204,17 +290,20 @@ def build_html(d, gw):
 
   <div class="fxs">{fixture_rows(d, gw)}</div>
 
+  {race_chart(d, gw)}
+
   <div class="recs">{records_strip(d, gw)}</div>
 
   <div class="awards">{awards}</div>
 
-  <div class="foot">
-    <div class="season">
+  <div class="seasonband">
+    <div class="sb-label">Season<span>after {gw['gw']} of {d['last_gameweek']}</span></div>
+    <div class="sb-score">
       <span style="color:{GEESE}">{g_tot}</span>
-      <span style="color:{MUTED}">–</span>
+      <span class="sb-dash">–</span>
       <span style="color:{SAUCE}">{b_tot}</span>
     </div>
-    <div class="lead">{lead} · after {gw['gw']} of {d['last_gameweek']}</div>
+    <div class="sb-lead" style="color:{lead_colour}">{lead}</div>
   </div>
 </body></html>"""
 
@@ -419,7 +508,7 @@ def build(kind, gw_no=None, data="data.json"):
     if not gw:
         return None
     png = os.path.join(S.OUT_DIR, f"matchday_gw{gw['gw']}.png")
-    return render(build_html(d, gw), png, full_page=False)
+    return render(build_html(d, gw), png, full_page=True)
 
 
 def main():

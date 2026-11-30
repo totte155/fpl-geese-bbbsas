@@ -121,8 +121,14 @@ def finished_gameweeks():
     done = set()
     for event in data.get("events", []):
         gw = event.get("id")
-        if event.get("finished") and event.get("data_checked") and gw is not None:
-            done.add(gw)
+        if gw is None or not event.get("finished"):
+            continue
+        # "finished" means every match in the round has been played. FPL's
+        # separate "data_checked" audit can lag by a day, so waiting for it
+        # delays the write-up well past the end of the week. Once a round is
+        # finished and the 12-hour hold in notify.py has elapsed, bonus points
+        # have long since been applied and the scores are stable.
+        done.add(gw)
     return done
 
 
@@ -458,6 +464,7 @@ def _is_current_schema(detail):
 def build():
     detail_cache = previous_detail_cache()
     completed = finished_gameweeks()
+    newest_gw = max(completed) if completed else None
     scores = {name: player_points_by_gw(ENTRY_IDS.get(name, 0)) for name in ENTRY_IDS}
 
     gameweeks = []
@@ -486,7 +493,11 @@ def build():
             else:
                 winner = "Draw"
             key = (gw, geese_player, bbbsas_player)
-            detail = detail_cache.get(key)
+            # A gameweek now counts as complete the moment its last match ends,
+            # which can be before bonus points land. So the newest gameweek is
+            # always recomputed rather than served from cache — otherwise
+            # pre-bonus numbers would be frozen in permanently.
+            detail = None if gw == newest_gw else detail_cache.get(key)
             if detail is None:
                 detail = fixture_detail(geese_player, bbbsas_player, gw,
                                         live_points_map(gw))
@@ -538,6 +549,10 @@ def build():
         },
         "last_gameweek": LAST_GAMEWEEK,
         "entry_ids": {name: eid for name, eid in ENTRY_IDS.items() if eid},
+        # The full GW1-20 schedule, so the fixtures page can show future weeks
+        # without duplicating the round-robin anywhere else.
+        "schedule": {str(gw): [{"geese": g, "bbbsas": b} for b, g in pairs]
+                     for gw, pairs in FINAL_SCHEDULE_BY_NAME.items()},
         "completed_count": len(gameweeks),
         "totals": {"geese": cum_geese, "bbbsas": cum_bbbsas},
         "leader": {"team": leader, "margin": margin},

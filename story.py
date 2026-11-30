@@ -536,8 +536,8 @@ def build_archive(d, site_url=""):
         cards = ['<div class="empty"><h3>No completed gameweeks yet</h3>'
                  '<p>Each week\'s write-up appears here once the gameweek is over.</p></div>']
 
-    back = (f'<a class="back" href="{site_url}">&larr; Live dashboard</a>'
-            if site_url else "")
+    back = ('<a class="back" href="index.html">&larr; Live dashboard</a>'
+            '<a class="back" href="fixtures.html">Fixtures &rsaquo;</a>')
 
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -568,6 +568,7 @@ def build_archive(d, site_url=""):
   .back{{display:inline-block;margin-top:14px;font-size:13px;color:var(--geese);
     text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}}
   .back:hover{{border-color:var(--geese)}}
+  .back + .back{{margin-left:8px}}
   .tally{{margin-top:18px;border:1px solid var(--line);border-radius:14px;
     background:linear-gradient(180deg,var(--panel),var(--panel-2));padding:16px 18px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
@@ -590,8 +591,6 @@ def build_archive(d, site_url=""):
   .chev{{color:var(--muted);transition:transform .15s ease}}
   details[open] .chev{{transform:rotate(90deg)}}
   .gwbody{{padding:6px 18px 18px}}
-  .gwimg{{display:block;width:100%;height:auto;border:1px solid var(--line);
-    border-radius:12px;margin:10px 0 16px}}
   .empty{{margin-top:16px;border:1px dashed var(--line);border-radius:14px;
     background:var(--panel-2);padding:34px 24px;text-align:center;color:var(--muted)}}
   .empty h3{{font-family:var(--display);font-weight:700;color:var(--text);
@@ -624,15 +623,182 @@ def build_archive(d, site_url=""):
 </div></body></html>"""
 
 
+def build_fixtures(d, site_url=""):
+    """Every gameweek's four matchups, GW1 to the end of the competition.
+
+    Played weeks show the result, the live week is flagged, and future weeks
+    list the pairings so people can see who they've got coming up.
+    """
+    sched = d.get("schedule") or {}
+    results = {g["gw"]: g for g in completed(d)}
+    live = d.get("live") or {}
+    live_gw = live.get("gw")
+    live_by_pair = {(f["geese_player"], f["bbbsas_player"]): f
+                    for f in live.get("fixtures", [])}
+    g_name, b_name = team_names(d)
+
+    rows = []
+    for gw in range(1, d["last_gameweek"] + 1):
+        pairs = sched.get(str(gw))
+        if not pairs:
+            continue
+        played = results.get(gw)
+        is_live = (gw == live_gw and not played)
+
+        if played:
+            state, badge = "done", f'<span class="res">{played["geese_points"]}&ndash;{played["bbbsas_points"]}</span>'
+            won = played["winner"]
+            edge = ("var(--geese)" if won == g_name
+                    else "var(--bbbsas)" if won == b_name else "var(--draw)")
+        elif is_live:
+            state, badge, edge = "live", '<span class="tag live">Live</span>', "#f0b429"
+        else:
+            state, badge, edge = "next", '<span class="tag">To come</span>', "var(--line)"
+
+        fx = []
+        for p in pairs:
+            gp, bp = p["geese"], p["bbbsas"]
+            gs = bs = None
+            if played:
+                m = next((f for f in played["fixtures"]
+                          if f["geese_player"] == gp and f["bbbsas_player"] == bp), None)
+                if m:
+                    gs, bs = m["geese_score"], m["bbbsas_score"]
+            elif is_live:
+                m = live_by_pair.get((gp, bp))
+                if m:
+                    gs, bs = m["geese_score"], m["bbbsas_score"]
+
+            if gs is None:
+                mid = '<span class="v">v</span>'
+                gcls = bcls = ""
+            else:
+                mid = f'<span class="sc">{gs}<i>&ndash;</i>{bs}</span>'
+                gcls = "w" if gs > bs else "l" if gs < bs else ""
+                bcls = "w" if bs > gs else "l" if bs < gs else ""
+            fx.append(f'<div class="fx"><span class="n g {gcls}">{gp}</span>'
+                      f'{mid}<span class="n b {bcls}">{bp}</span></div>')
+
+        rows.append(f'''
+      <div class="gwrow {state}" style="border-left:3px solid {edge}">
+        <div class="gwhead"><span class="num">GW {gw}</span>{badge}</div>
+        <div class="fxs">{"".join(fx)}</div>
+      </div>''')
+
+    back = ('<a class="back" href="index.html">&larr; Live dashboard</a>'
+            '<a class="back" href="stories.html">Season Story &rsaquo;</a>')
+    g_tot, b_tot = d["totals"]["geese"], d["totals"]["bbbsas"]
+    played_n = len(results)
+
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>Fixtures — FPL Geese vs Big Brexit Sauce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{{--ink:#0b1220;--panel:#121c30;--panel-2:#0f1728;--line:#22304c;
+    --text:#e9eefb;--muted:#8593ad;--geese:#1f8ef1;--bbbsas:#d97706;--draw:#64748b;
+    --display:"Barlow Condensed",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;}}
+  *{{box-sizing:border-box}} html,body{{margin:0}}
+  body{{background:radial-gradient(1100px 520px at 50% -12%,#16223c 0%,transparent 60%),var(--ink);
+    color:var(--text);font-family:var(--body);line-height:1.5;padding:0 16px 64px;
+    -webkit-font-smoothing:antialiased}}
+  .wrap{{max-width:760px;margin:0 auto}}
+  header{{padding:26px 2px 8px}}
+  .eyebrow{{font-family:var(--display);font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;font-size:13px;color:var(--muted)}}
+  .eyebrow b{{color:var(--text);font-weight:700}}
+  h1{{font-family:var(--display);font-weight:800;font-size:38px;margin:6px 0 2px}}
+  .sub{{color:var(--muted);font-size:14px}}
+  .back{{display:inline-block;margin-top:14px;font-size:13px;color:var(--geese);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}}
+  .back:hover{{border-color:var(--geese)}}
+  .back + .back{{margin-left:8px}}
+
+  .tally{{margin-top:18px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));padding:15px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
+  .tally .s{{font-family:var(--display);font-weight:800;font-size:30px;
+    font-variant-numeric:tabular-nums}}
+  .tally .lbl{{font-size:13px;color:var(--muted)}}
+
+  .gwrow{{margin-top:10px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel-2);padding:11px 14px 9px}}
+  .gwrow.next{{opacity:.72}}
+  .gwhead{{display:flex;align-items:center;gap:10px;margin-bottom:7px}}
+  .num{{font-family:var(--display);font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;font-size:13px;color:var(--muted);min-width:52px}}
+  .res{{font-family:var(--display);font-weight:800;font-size:19px;
+    font-variant-numeric:tabular-nums}}
+  .tag{{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:1px 8px}}
+  .tag.live{{color:#f0b429;border-color:rgba(240,180,41,.4)}}
+
+  .fxs{{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}}
+  .fx{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+    padding:3px 0;font-size:13.5px}}
+  .n{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+  .n.g{{color:var(--geese)}} .n.b{{color:var(--bbbsas);text-align:right}}
+  .n.l{{opacity:.45}} .n.w{{font-weight:600}}
+  .sc{{font-family:var(--display);font-weight:700;font-size:14px;
+    font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}}
+  .sc i{{color:var(--muted);font-style:normal;margin:0 2px}}
+  .v{{font-size:11px;color:var(--muted)}}
+
+  footer{{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted)}}
+  @media (max-width:560px){{
+    .fxs{{grid-template-columns:1fr;gap:1px}} h1{{font-size:30px}}
+  }}
+</style>
+</head>
+<body><div class="wrap">
+  <header>
+    <div class="eyebrow"><b>FPL Geese</b> vs <b>Big Brexit Sauce</b> · 2026/27</div>
+    <h1>Fixtures</h1>
+    <div class="sub">All {d['last_gameweek']} gameweeks. Every Geese player meets
+      every Big Brexit Sauce player five times.</div>
+    {back}
+  </header>
+
+  <div class="tally">
+    <div><span class="s" style="color:var(--geese)">{g_tot}</span>
+      <span class="s" style="color:var(--muted)">&ndash;</span>
+      <span class="s" style="color:var(--bbbsas)">{b_tot}</span></div>
+    <div class="lbl">{played_n} of {d['last_gameweek']} gameweeks played</div>
+  </div>
+
+  {"".join(rows)}
+
+  <footer>Results fill in automatically as each gameweek finishes.</footer>
+</div></body></html>"""
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["preview", "report", "archive"])
+    ap.add_argument("kind", choices=["preview", "report", "archive", "fixtures"])
     ap.add_argument("--gw", type=int, default=None)
     ap.add_argument("--data", default=DATA_FILE)
     ap.add_argument("--site", default=os.environ.get("SITE_URL", ""))
     args = ap.parse_args()
 
     d = load(args.data)
+
+    if args.kind == "fixtures":
+        html = build_fixtures(d, args.site)
+        with open("fixtures.html", "w", encoding="utf-8") as fh:
+            fh.write(html)
+        n = html.count('class="gwrow')
+        print(f"Wrote fixtures.html ({n} gameweeks)."
+              + ("  WARNING: no schedule in data.json yet — run update_data.py."
+                 if n == 0 else ""))
+        return 0
 
     if args.kind == "archive":
         html = build_archive(d, args.site)

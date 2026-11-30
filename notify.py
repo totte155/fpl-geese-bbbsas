@@ -22,6 +22,10 @@ import story as S
 
 SENT_FILE = os.path.join(S.OUT_DIR, "sent.json")
 
+# Set by the workflow's "force" input on a manual run: "report" or "preview".
+# Lets a story be resent by hand when one went astray or needs re-testing.
+FORCE = (os.environ.get("FORCE_KIND") or "").strip().lower() or None
+
 
 def load_sent():
     try:
@@ -86,8 +90,22 @@ def settled(gw_row):
     return datetime.now(timezone.utc) >= ko + timedelta(hours=REPORT_HOLD_HOURS)
 
 
-def decide(d, sent):
-    """Return (kind, gw) for the story that is due, or (None, None)."""
+def decide(d, sent, force=None):
+    """Return (kind, gw) for the story that is due, or (None, None).
+
+    `force` ("report" or "preview") ignores both the sent record and the
+    12-hour hold, so a run can be triggered by hand to resend the latest of
+    that kind — useful for testing, or when an email went astray.
+    """
+    if force == "report":
+        gws = S.completed(d)
+        return ("report", gws[-1]["gw"]) if gws else (None, None)
+    if force == "preview":
+        live = d.get("live")
+        if live and picks_are_public(live):
+            return "preview", live["gw"]
+        return None, None
+
     gws = S.completed(d)
     if gws:
         latest = gws[-1]
@@ -134,7 +152,7 @@ def main():
     # A cheap dry run: is a story due? Lets the workflow skip installing
     # Chromium on the ~95% of runs where nothing is happening.
     if len(sys.argv) > 1 and sys.argv[1] == "--due":
-        kind, _ = decide(S.load(), load_sent())
+        kind, _ = decide(S.load(), load_sent(), force=FORCE)
         emit(due="true" if kind else "false")
         print(f"Due: {kind or 'nothing'}")
         return 0
@@ -147,10 +165,12 @@ def main():
     # weeks appear on their own without any backfill step.
     with open("stories.html", "w", encoding="utf-8") as fh:
         fh.write(S.build_archive(d, site))
-    print(f"Archive rebuilt: {len(S.completed(d))} gameweek(s).")
+    with open("fixtures.html", "w", encoding="utf-8") as fh:
+        fh.write(S.build_fixtures(d, site))
+    print(f"Archive and fixtures rebuilt: {len(S.completed(d))} gameweek(s) played.")
 
     sent = load_sent()
-    kind, gw = decide(d, sent)
+    kind, gw = decide(d, sent, force=FORCE)
 
     if not kind:
         print("Nothing due.")

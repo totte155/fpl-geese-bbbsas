@@ -6734,5 +6734,367 @@
     "provisional_geese": 0,
     "provisional_bbbsas": 0,
     "provisional_score": "0–0"
+  },
+  "schedule": {
+    "1": [
+      {
+        "geese": "Max",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tej"
+      }
+    ],
+    "2": [
+      {
+        "geese": "Max",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tommi"
+      }
+    ],
+    "3": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Pat"
+      }
+    ],
+    "4": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Frej"
+      }
+    ],
+    "5": [
+      {
+        "geese": "Max",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tej"
+      }
+    ],
+    "6": [
+      {
+        "geese": "Max",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tommi"
+      }
+    ],
+    "7": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Pat"
+      }
+    ],
+    "8": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Frej"
+      }
+    ],
+    "9": [
+      {
+        "geese": "Max",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tej"
+      }
+    ],
+    "10": [
+      {
+        "geese": "Max",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tommi"
+      }
+    ],
+    "11": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Pat"
+      }
+    ],
+    "12": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Frej"
+      }
+    ],
+    "13": [
+      {
+        "geese": "Max",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tej"
+      }
+    ],
+    "14": [
+      {
+        "geese": "Max",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tommi"
+      }
+    ],
+    "15": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Pat"
+      }
+    ],
+    "16": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Frej"
+      }
+    ],
+    "17": [
+      {
+        "geese": "Max",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tej"
+      }
+    ],
+    "18": [
+      {
+        "geese": "Max",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Tommi"
+      }
+    ],
+    "19": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Frej"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Pat"
+      }
+    ],
+    "20": [
+      {
+        "geese": "Max",
+        "bbbsas": "Tommi"
+      },
+      {
+        "geese": "Phil",
+        "bbbsas": "Pat"
+      },
+      {
+        "geese": "Dorian",
+        "bbbsas": "Tej"
+      },
+      {
+        "geese": "Torsten",
+        "bbbsas": "Frej"
+      }
+    ]
   }
 }

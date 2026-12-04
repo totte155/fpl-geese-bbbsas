@@ -12,6 +12,7 @@ Only ONE thing needs editing before the season: the ENTRY_IDS below.
 
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from functools import lru_cache
 
@@ -106,9 +107,25 @@ TIMEOUT = 20
 
 @lru_cache(maxsize=None)
 def _get(url):
-    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    """Fetch JSON, retrying briefly on the throttling the FPL API does.
+
+    It intermittently answers cloud hosts with 403 or 429 for a few minutes at
+    a time. Backing off and retrying rides out most of those; the guard in
+    main() catches anything longer.
+    """
+    last = None
+    for attempt in range(4):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            if resp.status_code in (403, 429, 500, 502, 503, 504):
+                resp.raise_for_status()
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if attempt < 3:
+                time.sleep(2 ** attempt * 3)     # 3s, 6s, 12s
+    raise last
 
 
 def finished_gameweeks():

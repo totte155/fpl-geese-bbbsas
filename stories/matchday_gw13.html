@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{width:1080px;min-height:1350px;background:
+      radial-gradient(900px 420px at 50% -8%,#1b2a49 0%,transparent 62%),#0b1220;
+    font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#eef2fb;padding:54px 56px;display:flex;
+    flex-direction:column;-webkit-font-smoothing:antialiased}
+  .eyebrow{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:600;letter-spacing:.3em;
+    text-transform:uppercase;font-size:22px;color:#93a0b8}
+  .gw{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:92px;line-height:.95;
+    margin-top:6px;letter-spacing:.01em}
+  .verdict{font-size:25px;font-weight:600;color:#1f8ef1;margin-top:4px}
+
+  .scoreline{display:flex;align-items:center;justify-content:center;gap:34px;
+    margin:34px 0 10px;padding:26px 0;border-top:1px solid #26324c;border-bottom:1px solid #26324c}
+  .team{display:flex;flex-direction:column;align-items:center;gap:8px;width:300px}
+  .team .badge{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;font-size:26px;
+    letter-spacing:.1em;text-transform:uppercase}
+  .team .big{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:132px;line-height:.85;
+    font-variant-numeric:tabular-nums}
+  .vs{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:34px;color:#93a0b8;font-weight:600}
+
+  .fxs{margin-top:26px;display:flex;flex-direction:column;gap:17px}
+  .fx{display:grid;grid-template-columns:300px 1fr 300px;align-items:center;gap:20px}
+  .side{display:flex;align-items:baseline;gap:12px;font-size:28px}
+  .side.l{justify-content:flex-end}
+  .side .nm{font-weight:600}
+  .side .pt{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:38px;
+    font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+  .side.l .pt{color:#1f8ef1} .side.r .pt{color:#d97706}
+  .side.lose{opacity:.42}
+  /* Mirrored from the centre: each bar grows outward, so the longer bar always
+     belongs to the higher score. A 2px gap keeps the two fills separate. */
+  .bars{display:flex;align-items:center;height:22px}
+  .half{flex:1;display:flex;height:16px}
+  .half.l{justify-content:flex-end;padding-right:2px}
+  .half.r{justify-content:flex-start;padding-left:2px}
+  .half i{display:block;height:100%}
+  .half.l i{background:#1f8ef1;border-radius:4px 0 0 4px}
+  .half.r i{background:#d97706;border-radius:0 4px 4px 0}
+
+  .chart{margin-top:30px;background:#141f36;border:1px solid #26324c;
+    border-radius:16px;padding:18px 22px 10px}
+  .chart-head{display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;margin-bottom:8px}
+  .ctitle{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:700;font-size:23px;letter-spacing:.08em;text-transform:uppercase;
+    color:#93a0b8}
+  .clegend{font-size:19px;color:#93a0b8;display:flex;align-items:center}
+  .clegend i{display:inline-block;width:20px;height:4px;border-radius:2px;
+    margin-right:8px}
+
+  .recs{margin-top:22px;display:flex;gap:16px}
+  .rcol{flex:1;background:#141f36;border:1px solid #26324c;border-radius:16px;
+    padding:16px 20px 10px}
+  .rhead{display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;
+    font-size:23px;letter-spacing:.07em;text-transform:uppercase;
+    padding-bottom:10px;border-bottom:1px solid #26324c;font-variant-numeric:tabular-nums}
+  .rr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
+    border-bottom:1px solid rgba(38,50,76,.55);font-size:25px}
+  .rr:last-child{border-bottom:none}
+  .rk{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;
+    font-size:22px;width:26px;flex:0 0 auto;opacity:.75}
+  .rn{font-weight:600;flex:1}
+  .rw{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;
+    font-size:28px;font-variant-numeric:tabular-nums;color:#93a0b8}
+
+  .awards{margin-top:auto;display:flex;gap:14px}
+  .aw{flex:1;background:#141f36;border:1px solid #26324c;border-radius:16px;
+    padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+  .aw .k{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;font-size:17px;color:#93a0b8}
+  .aw .v{font-size:27px;font-weight:700}
+
+  /* The running season score — the number people actually care about, so it
+     gets its own band rather than a footnote. */
+  .seasonband{margin-top:24px;display:flex;align-items:center;gap:26px;
+    padding:20px 28px;border-radius:18px;background:#141f36;
+    border:1px solid #26324c;border-left:5px solid #1f8ef1}
+  .sb-label{display:flex;flex-direction:column;gap:3px;
+    font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;
+    font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:#93a0b8}
+  .sb-label span{font-family:Inter,sans-serif;font-size:16px;font-weight:500;
+    letter-spacing:.04em;text-transform:none;opacity:.8}
+  .sb-score{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:800;font-size:82px;line-height:.9;font-variant-numeric:tabular-nums;
+    margin-left:auto}
+  .sb-dash{color:#93a0b8;margin:0 10px}
+  .sb-lead{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    font-weight:700;font-size:28px;letter-spacing:.04em;text-align:right;
+    max-width:260px;line-height:1.15}
+  .sw{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:9px;
+    vertical-align:-1px}
+</style></head>
+<body>
+  <div class="eyebrow">FPL Geese vs Big Brexit Sauce · 2026/27</div>
+  <div class="gw">GAMEWEEK 13</div>
+  <div class="verdict">FPL Geese win the week</div>
+
+  <div class="scoreline">
+    <div class="team">
+      <span class="badge" style="color:#1f8ef1"><span class="sw" style="background:#1f8ef1"></span>FPL Geese</span>
+      <span class="big" style="color:#1f8ef1">3</span>
+    </div>
+    <span class="vs">—</span>
+    <div class="team">
+      <span class="badge" style="color:#d97706"><span class="sw" style="background:#d97706"></span>Big Brexit Sauce</span>
+      <span class="big" style="color:#d97706">1</span>
+    </div>
+  </div>
+
+  <div class="fxs">
+      <div class="fx">
+        <div class="side l win">
+          <span class="nm">Max</span>
+          <span class="pt">56</span>
+        </div>
+        <div class="bars">
+          <div class="half l"><i style="width:100.0%"></i></div>
+          <div class="half r"><i style="width:85.7%"></i></div>
+        </div>
+        <div class="side r lose">
+          <span class="pt">48</span>
+          <span class="nm">Pat</span>
+        </div>
+      </div>
+      <div class="fx">
+        <div class="side l win">
+          <span class="nm">Phil</span>
+          <span class="pt">53</span>
+        </div>
+        <div class="bars">
+          <div class="half l"><i style="width:94.6%"></i></div>
+          <div class="half r"><i style="width:78.6%"></i></div>
+        </div>
+        <div class="side r lose">
+          <span class="pt">44</span>
+          <span class="nm">Tommi</span>
+        </div>
+      </div>
+      <div class="fx">
+        <div class="side l lose">
+          <span class="nm">Dorian</span>
+          <span class="pt">45</span>
+        </div>
+        <div class="bars">
+          <div class="half l"><i style="width:80.4%"></i></div>
+          <div class="half r"><i style="width:96.4%"></i></div>
+        </div>
+        <div class="side r win">
+          <span class="pt">54</span>
+          <span class="nm">Frej</span>
+        </div>
+      </div>
+      <div class="fx">
+        <div class="side l win">
+          <span class="nm">Torsten</span>
+          <span class="pt">56</span>
+        </div>
+        <div class="bars">
+          <div class="half l"><i style="width:100.0%"></i></div>
+          <div class="half r"><i style="width:89.3%"></i></div>
+        </div>
+        <div class="side r lose">
+          <span class="pt">50</span>
+          <span class="nm">Tej</span>
+        </div>
+      </div></div>
+
+  
+      <div class="chart">
+        <div class="chart-head">
+          <span class="ctitle">How the lead has moved</span>
+          <span class="clegend">
+            <i style="background:#1f8ef1"></i>FPL Geese
+            <i style="background:#d97706;margin-left:20px"></i>Big Brexit Sauce
+          </span>
+        </div>
+        <svg viewBox="0 0 968 240" width="100%" role="img"
+             aria-label="Cumulative head-to-head points by gameweek">
+          <line x1="42" y1="210.0" x2="952" y2="210.0" stroke="#26324c" stroke-width="1"/><text x="32" y="217.0" text-anchor="end" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">0</text><line x1="42" y1="161.5" x2="952" y2="161.5" stroke="#26324c" stroke-width="1"/><text x="32" y="168.5" text-anchor="end" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">8</text><line x1="42" y1="113.0" x2="952" y2="113.0" stroke="#26324c" stroke-width="1"/><text x="32" y="120.0" text-anchor="end" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">16</text><line x1="42" y1="64.5" x2="952" y2="64.5" stroke="#26324c" stroke-width="1"/><text x="32" y="71.5" text-anchor="end" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">24</text><line x1="42" y1="16.0" x2="952" y2="16.0" stroke="#26324c" stroke-width="1"/><text x="32" y="23.0" text-anchor="end" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">32</text><text x="42.0" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">1</text><text x="193.7" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">3</text><text x="345.3" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">5</text><text x="497.0" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">7</text><text x="648.7" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">9</text><text x="800.3" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">11</text><text x="952.0" y="234" text-anchor="middle" fill="#93a0b8" font-size="17" font-family="Inter,sans-serif">13</text>
+          <polyline points="42.0,197.9 117.8,185.8 193.7,179.7 269.5,161.5 345.3,155.4 421.2,143.3 497.0,137.2 572.8,125.1 648.7,119.1 724.5,119.1 800.3,113.0 876.2,106.9 952.0,100.9" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="952.0" cy="100.9" r="8" fill="#d97706" stroke="#141f36" stroke-width="3"/>
+          <polyline points="42.0,203.9 117.8,191.8 193.7,173.6 269.5,167.6 345.3,149.4 421.2,137.2 497.0,125.1 572.8,113.0 648.7,94.8 724.5,70.6 800.3,52.4 876.2,34.2 952.0,16.0" fill="none" stroke="#1f8ef1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="952.0" cy="16.0" r="8" fill="#1f8ef1" stroke="#141f36" stroke-width="3"/>
+        </svg>
+      </div>
+
+  <div class="recs"><div class="rcol" style="border-top:3px solid #1f8ef1"><div class="rhead"><span style="color:#1f8ef1">FPL Geese</span><span style="color:#1f8ef1">32-2-18</span></div><div class="rr"><span class="rk" style="color:#1f8ef1">1</span><span class="rn">Torsten</span><span class="rw">10-0-3</span></div><div class="rr"><span class="rk" style="color:#1f8ef1">2</span><span class="rn">Max</span><span class="rw">10-0-3</span></div><div class="rr"><span class="rk" style="color:#1f8ef1">3</span><span class="rn">Phil</span><span class="rw">7-1-5</span></div><div class="rr"><span class="rk" style="color:#1f8ef1">4</span><span class="rn">Dorian</span><span class="rw">5-1-7</span></div></div><div class="rcol" style="border-top:3px solid #d97706"><div class="rhead"><span style="color:#d97706">Big Brexit Sauce</span><span style="color:#d97706">18-2-32</span></div><div class="rr"><span class="rk" style="color:#d97706">1</span><span class="rn">Tommi</span><span class="rw">5-2-6</span></div><div class="rr"><span class="rk" style="color:#d97706">2</span><span class="rn">Frej</span><span class="rw">5-0-8</span></div><div class="rr"><span class="rk" style="color:#d97706">3</span><span class="rn">Tej</span><span class="rw">4-0-9</span></div><div class="rr"><span class="rk" style="color:#d97706">4</span><span class="rn">Pat</span><span class="rw">4-0-9</span></div></div></div>
+
+  <div class="awards"><div class="aw"><span class="k">Player of the week</span><span class="v">Max 56</span></div><div class="aw"><span class="k">Flop of the week</span><span class="v">Tommi 44</span></div><div class="aw"><span class="k">Captain of the week</span><span class="v">Wirtz 20</span></div></div>
+
+  <div class="seasonband">
+    <div class="sb-label">Season<span>after 13 of 20</span></div>
+    <div class="sb-score">
+      <span style="color:#1f8ef1">32</span>
+      <span class="sb-dash">–</span>
+      <span style="color:#d97706">18</span>
+    </div>
+    <div class="sb-lead" style="color:#1f8ef1">FPL Geese by 14</div>
+  </div>
+</body></html>

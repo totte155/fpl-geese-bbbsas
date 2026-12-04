@@ -563,11 +563,31 @@ def build():
 
 def main():
     data = build()
+
+    # A failed API call looks exactly like "nothing has been played yet", so a
+    # bad fetch used to overwrite a good season with zeros. Never let a build
+    # that found fewer gameweeks than the file already has replace it: keep the
+    # old data, say so, and exit non-zero so the run is visibly red.
+    try:
+        with open("data.json", encoding="utf-8") as fh:
+            previous = json.load(fh)
+    except Exception:  # noqa: BLE001 — first ever run
+        previous = None
+
+    if previous and data["completed_count"] < previous.get("completed_count", 0):
+        print(f"::error::Refusing to overwrite data.json: built "
+              f"{data['completed_count']} completed gameweek(s) but the existing "
+              f"file has {previous['completed_count']}. The FPL API is probably "
+              f"unreachable — look for 403s above. Keeping the good data.",
+              file=sys.stderr)
+        return 1
+
     with open("data.json", "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2, ensure_ascii=False)
     print(f"Wrote data.json — {data['completed_count']} completed gameweek(s), "
           f"Geese {data['totals']['geese']}–{data['totals']['bbbsas']} BBBSAS.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

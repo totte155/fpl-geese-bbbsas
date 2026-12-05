@@ -1,41 +1,43 @@
-*GW13 TEAMSHEET*
-FPL Geese 29–17 Big Brexit Sauce
-FPL Geese lead by 12.
+*GW14 TEAMSHEET*
+FPL Geese 32–18 Big Brexit Sauce
+FPL Geese lead by 14.
 
-*Max vs Pat*
-  H2H: Max leads 2–1
-  Form: Max WWL / Pat LLL
-  C: both on Haaland — cancels out
-  Max only: Kinsky, De Cuyper, Muharemović
-  Pat only: Thomas, Raya, Hall
+*Max vs Frej*
+  H2H: Max leads 3–0
+  Form: Max WLW / Frej LLW
+  C: Calvert-Lewin vs Tavernier
+  Max only: Verbruggen, Silva, Muharemović
+  Frej only: Jacquet, Raya, Justin
 
-*Phil vs Tommi*
-  H2H: level 1–1 (1 drawn)
-  Form: Phil WWW / Tommi LWW
-  C: both on Haaland — cancels out
-  Phil only: Donnarumma, Silva, B.Fernandes
-  Tommi only: Kinsky, Calafiori, Wirtz
+*Phil vs Tej*
+  H2H: Tej leads 2–1
+  Form: Phil WWW / Tej LLL
+  C: B.Fernandes vs Barnes
+  Phil only: Donnarumma, De Cuyper, Gibbs-White
+  Tej only: Isak, Trafford, Hill
+  Tej plays Free Hit!
 
-*Dorian vs Frej*
-  H2H: Frej leads 2–1
-  Form: Dorian WLW / Frej LLL
-  C: both on Haaland — cancels out
-  Dorian only: Gabriel, Tavernier, Calvert-Lewin
-  Frej only: Jacquet, Palmer, Gibbs-White
+*Dorian vs Pat*
+  H2H: Dorian leads 2–1
+  Form: Dorian LWL / Pat LLL
+  C: Calvert-Lewin vs B.Fernandes
+  Dorian only: Muharemović, Gabriel, Groß
+  Dorian plays Free Hit!
+  Pat only: Wirtz, Silva, Bogle
+  Pat plays Free Hit!
 
-*Torsten vs Tej*
-  H2H: Torsten leads 3–0
-  Form: Torsten WWW / Tej LLL
-  C: Haaland vs Wirtz
-  Torsten only: Kinsky, Tavernier, Gibbs-White
-  Tej only: Raya, Groß, Palmer
+*Torsten vs Tommi*
+  H2H: Torsten leads 2–1
+  Form: Torsten WWW / Tommi WWL
+  C: Calvert-Lewin vs Haaland
+  Torsten only: Verbruggen, Konsa, Muharemović
+  Tommi only: Raya, Justin, Calafiori
 
 *FORM WATCH*
-  Phil on a 3-week winning run
-  Torsten on a 5-week winning run
-  Pat has lost 5 in a row
-  Frej has lost 7 in a row
-  Tej has lost 4 in a row
+  Phil on a 4-week winning run
+  Torsten on a 6-week winning run
+  Pat has lost 6 in a row
+  Tej has lost 5 in a row
 
 *PINT DEBT*
   Big Brexit Sauce owe 1 round

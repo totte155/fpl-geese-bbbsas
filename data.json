@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T10:16:10+00:00",
+  "generated_at": "2026-12-06T18:47:26+00:00",
   "teams": {
     "geese": {
       "name": "FPL Geese",
@@ -7586,9 +7586,9 @@
     "fixtures": [
       {
         "geese_player": "Max",
-        "geese_score": 57,
+        "geese_score": 69,
         "bbbsas_player": "Frej",
-        "bbbsas_score": 40,
+        "bbbsas_score": 43,
         "leader": "FPL Geese",
         "detail": {
           "shared_count": 6,
@@ -7605,6 +7605,15 @@
               "haul": 26
             },
             "differentials": [
+              {
+                "id": 236,
+                "name": "Dewsbury-Hall",
+                "team": "EVE",
+                "pos": "MID",
+                "points": 10,
+                "playing": true,
+                "multiplier": 1
+              },
               {
                 "id": 109,
                 "name": "Verbruggen",
@@ -7624,6 +7633,15 @@
                 "multiplier": 1
               },
               {
+                "id": 453,
+                "name": "Barnes",
+                "team": "NEW",
+                "pos": "MID",
+                "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 566,
                 "name": "Silva",
                 "team": "BOU",
@@ -7631,27 +7649,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 236,
-                "name": "Dewsbury-Hall",
-                "team": "EVE",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 14,
+            "diff_points": 26,
             "chip": null,
             "bench_points": 5,
             "hit": 0
@@ -7668,6 +7668,15 @@
               "haul": 4
             },
             "differentials": [
+              {
+                "id": 1,
+                "name": "Raya",
+                "team": "ARS",
+                "pos": "GKP",
+                "points": 3,
+                "playing": true,
+                "multiplier": 1
+              },
               {
                 "id": 124,
                 "name": "Groß",
@@ -7703,18 +7712,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 8,
+            "diff_points": 11,
             "chip": null,
             "bench_points": 11,
             "hit": 0
@@ -7725,7 +7725,7 @@
         "geese_player": "Phil",
         "geese_score": 73,
         "bbbsas_player": "Tej",
-        "bbbsas_score": 49,
+        "bbbsas_score": 53,
         "leader": "FPL Geese",
         "detail": {
           "shared_count": 7,
@@ -7790,10 +7790,10 @@
               "name": "Barnes",
               "team": "NEW",
               "pos": "MID",
-              "points": 0,
+              "points": 2,
               "playing": true,
               "multiplier": 2,
-              "haul": 0
+              "haul": 4
             },
             "differentials": [
               {
@@ -7804,6 +7804,15 @@
                 "points": 2,
                 "playing": true,
                 "multiplier": 1
+              },
+              {
+                "id": 453,
+                "name": "Barnes",
+                "team": "NEW",
+                "pos": "MID",
+                "points": 2,
+                "playing": true,
+                "multiplier": 2
               },
               {
                 "id": 379,
@@ -7822,18 +7831,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 2
               }
             ],
-            "diff_points": 5,
+            "diff_points": 9,
             "chip": "freehit",
             "bench_points": 8,
             "hit": 0
@@ -7842,10 +7842,10 @@
       },
       {
         "geese_player": "Dorian",
-        "geese_score": 61,
+        "geese_score": 73,
         "bbbsas_player": "Pat",
-        "bbbsas_score": 61,
-        "leader": "Level",
+        "bbbsas_score": 71,
+        "leader": "FPL Geese",
         "detail": {
           "shared_count": 7,
           "same_captain": false,
@@ -7861,6 +7861,15 @@
               "haul": 26
             },
             "differentials": [
+              {
+                "id": 4,
+                "name": "Gabriel",
+                "team": "ARS",
+                "pos": "DEF",
+                "points": 10,
+                "playing": true,
+                "multiplier": 1
+              },
               {
                 "id": 334,
                 "name": "Muharemović",
@@ -7887,18 +7896,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 4,
-                "name": "Gabriel",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 8,
+            "diff_points": 18,
             "chip": "freehit",
             "bench_points": 7,
             "hit": 0
@@ -7915,6 +7915,15 @@
               "haul": 32
             },
             "differentials": [
+              {
+                "id": 249,
+                "name": "Barry",
+                "team": "EVE",
+                "pos": "FWD",
+                "points": 8,
+                "playing": true,
+                "multiplier": 1
+              },
               {
                 "id": 330,
                 "name": "Bogle",
@@ -7941,18 +7950,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 249,
-                "name": "Barry",
-                "team": "EVE",
-                "pos": "FWD",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 5,
+            "diff_points": 13,
             "chip": "freehit",
             "bench_points": 0,
             "hit": 0
@@ -7961,9 +7961,9 @@
       },
       {
         "geese_player": "Torsten",
-        "geese_score": 58,
+        "geese_score": 71,
         "bbbsas_player": "Tommi",
-        "bbbsas_score": 41,
+        "bbbsas_score": 46,
         "leader": "FPL Geese",
         "detail": {
           "shared_count": 5,
@@ -7990,11 +7990,29 @@
                 "multiplier": 1
               },
               {
+                "id": 249,
+                "name": "Barry",
+                "team": "EVE",
+                "pos": "FWD",
+                "points": 8,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 334,
                 "name": "Muharemović",
                 "team": "LEE",
                 "pos": "DEF",
                 "points": 4,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 31,
+                "name": "Konsa",
+                "team": "ARS",
+                "pos": "DEF",
+                "points": 3,
                 "playing": true,
                 "multiplier": 1
               },
@@ -8008,34 +8026,16 @@
                 "multiplier": 1
               },
               {
-                "id": 31,
-                "name": "Konsa",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
                 "id": 453,
                 "name": "Barnes",
                 "team": "NEW",
                 "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 249,
-                "name": "Barry",
-                "team": "EVE",
-                "pos": "FWD",
-                "points": 0,
+                "points": 2,
                 "playing": true,
                 "multiplier": 1
               }
             ],
-            "diff_points": 16,
+            "diff_points": 29,
             "chip": null,
             "bench_points": 4,
             "hit": 0
@@ -8053,11 +8053,29 @@
             },
             "differentials": [
               {
+                "id": 1,
+                "name": "Raya",
+                "team": "ARS",
+                "pos": "GKP",
+                "points": 3,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 124,
                 "name": "Groß",
                 "team": "BHA",
                 "pos": "MID",
                 "points": 3,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 8,
+                "name": "Calafiori",
+                "team": "ARS",
+                "pos": "DEF",
+                "points": 2,
                 "playing": true,
                 "multiplier": 1
               },
@@ -8087,27 +8105,9 @@
                 "points": 1,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 8,
-                "name": "Calafiori",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 6,
+            "diff_points": 11,
             "chip": null,
             "bench_points": 3,
             "hit": 0
@@ -8115,8 +8115,8 @@
         }
       }
     ],
-    "provisional_geese": 3,
+    "provisional_geese": 4,
     "provisional_bbbsas": 0,
-    "provisional_score": "3–0"
+    "provisional_score": "4–0"
   }
 }

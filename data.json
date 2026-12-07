@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:47:26+00:00",
+  "generated_at": "2026-12-07T00:45:45+00:00",
   "teams": {
     "geese": {
       "name": "FPL Geese",
@@ -7653,7 +7653,7 @@
             ],
             "diff_points": 26,
             "chip": null,
-            "bench_points": 5,
+            "bench_points": 10,
             "hit": 0
           },
           "bbbsas": {
@@ -7716,7 +7716,7 @@
             ],
             "diff_points": 11,
             "chip": null,
-            "bench_points": 11,
+            "bench_points": 13,
             "hit": 0
           }
         }
@@ -7781,7 +7781,7 @@
             ],
             "diff_points": 13,
             "chip": null,
-            "bench_points": 11,
+            "bench_points": 14,
             "hit": 0
           },
           "bbbsas": {
@@ -7954,7 +7954,7 @@
             ],
             "diff_points": 13,
             "chip": "freehit",
-            "bench_points": 0,
+            "bench_points": 15,
             "hit": 0
           }
         }
@@ -8037,7 +8037,7 @@
             ],
             "diff_points": 29,
             "chip": null,
-            "bench_points": 4,
+            "bench_points": 9,
             "hit": 0
           },
           "bbbsas": {
@@ -8109,7 +8109,7 @@
             ],
             "diff_points": 11,
             "chip": null,
-            "bench_points": 3,
+            "bench_points": 8,
             "hit": 0
           }
         }

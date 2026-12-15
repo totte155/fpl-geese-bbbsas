@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:15:46+00:00",
+  "generated_at": "2026-12-15T13:22:36+00:00",
   "teams": {
     "geese": {
       "name": "FPL Geese",
@@ -396,14 +396,14 @@
       }
     ]
   },
-  "completed_count": 14,
+  "completed_count": 15,
   "totals": {
     "geese": 36,
-    "bbbsas": 18
+    "bbbsas": 22
   },
   "leader": {
     "team": "FPL Geese",
-    "margin": 18
+    "margin": 14
   },
   "gameweeks": [
     {
@@ -8119,528 +8119,590 @@
           }
         }
       ]
+    },
+    {
+      "gw": 15,
+      "geese_points": 0,
+      "bbbsas_points": 4,
+      "score": "0–4",
+      "winner": "Big Ben Brexit Sauce Appreciation Society",
+      "cum_geese": 36,
+      "cum_bbbsas": 22,
+      "last_kickoff": "2026-12-14T20:00:00Z",
+      "fixtures": [
+        {
+          "geese_player": "Max",
+          "geese_score": 66,
+          "bbbsas_player": "Tej",
+          "bbbsas_score": 75,
+          "winner": "Big Ben Brexit Sauce Appreciation Society",
+          "detail": {
+            "shared_count": 6,
+            "same_captain": true,
+            "geese": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 334,
+                  "name": "Muharemović",
+                  "team": "LEE",
+                  "pos": "DEF",
+                  "points": 8,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 453,
+                  "name": "Barnes",
+                  "team": "NEW",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 109,
+                  "name": "Verbruggen",
+                  "team": "BHA",
+                  "pos": "GKP",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 566,
+                  "name": "Silva",
+                  "team": "BOU",
+                  "pos": "DEF",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 236,
+                  "name": "Dewsbury-Hall",
+                  "team": "EVE",
+                  "pos": "MID",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 17,
+              "chip": null,
+              "bench_points": 2,
+              "hit": 0
+            },
+            "bbbsas": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 124,
+                  "name": "Groß",
+                  "team": "BHA",
+                  "pos": "MID",
+                  "points": 10,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 362,
+                  "name": "Jacquet",
+                  "team": "LIV",
+                  "pos": "DEF",
+                  "points": 8,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 504,
+                  "name": "Vuskovic",
+                  "team": "BHA",
+                  "pos": "DEF",
+                  "points": 4,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 1,
+                  "name": "Raya",
+                  "team": "ARS",
+                  "pos": "GKP",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 480,
+                  "name": "Gibbs-White",
+                  "team": "NFO",
+                  "pos": "MID",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 26,
+              "chip": null,
+              "bench_points": 13,
+              "hit": 0
+            }
+          }
+        },
+        {
+          "geese_player": "Phil",
+          "geese_score": 50,
+          "bbbsas_player": "Frej",
+          "bbbsas_score": 77,
+          "winner": "Big Ben Brexit Sauce Appreciation Society",
+          "detail": {
+            "shared_count": 5,
+            "same_captain": false,
+            "geese": {
+              "captain": {
+                "id": 426,
+                "name": "B.Fernandes",
+                "team": "MUN",
+                "pos": "MID",
+                "points": 3,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 6
+              },
+              "differentials": [
+                {
+                  "id": 277,
+                  "name": "Egan",
+                  "team": "HUL",
+                  "pos": "DEF",
+                  "points": 7,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 453,
+                  "name": "Barnes",
+                  "team": "NEW",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 426,
+                  "name": "B.Fernandes",
+                  "team": "MUN",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 2
+                },
+                {
+                  "id": 106,
+                  "name": "Thiago",
+                  "team": "BRE",
+                  "pos": "FWD",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 472,
+                  "name": "Murillo",
+                  "team": "NFO",
+                  "pos": "DEF",
+                  "points": 0,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 303,
+                  "name": "Kipré",
+                  "team": "IPS",
+                  "pos": "DEF",
+                  "points": 0,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 18,
+              "chip": "freehit",
+              "bench_points": 0,
+              "hit": 0
+            },
+            "bbbsas": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 124,
+                  "name": "Groß",
+                  "team": "BHA",
+                  "pos": "MID",
+                  "points": 10,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 40,
+                  "name": "Rogers",
+                  "team": "CHE",
+                  "pos": "MID",
+                  "points": 10,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 362,
+                  "name": "Jacquet",
+                  "team": "LIV",
+                  "pos": "DEF",
+                  "points": 8,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 332,
+                  "name": "Justin",
+                  "team": "LEE",
+                  "pos": "DEF",
+                  "points": 6,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 366,
+                  "name": "Wirtz",
+                  "team": "LIV",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 346,
+                  "name": "Calvert-Lewin",
+                  "team": "LEE",
+                  "pos": "FWD",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 39,
+              "chip": null,
+              "bench_points": 9,
+              "hit": 0
+            }
+          }
+        },
+        {
+          "geese_player": "Dorian",
+          "geese_score": 71,
+          "bbbsas_player": "Tommi",
+          "bbbsas_score": 74,
+          "winner": "Big Ben Brexit Sauce Appreciation Society",
+          "detail": {
+            "shared_count": 9,
+            "same_captain": true,
+            "geese": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 453,
+                  "name": "Barnes",
+                  "team": "NEW",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 4,
+                  "name": "Gabriel",
+                  "team": "ARS",
+                  "pos": "DEF",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 5,
+              "chip": null,
+              "bench_points": 3,
+              "hit": 0
+            },
+            "bbbsas": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 332,
+                  "name": "Justin",
+                  "team": "LEE",
+                  "pos": "DEF",
+                  "points": 6,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 346,
+                  "name": "Calvert-Lewin",
+                  "team": "LEE",
+                  "pos": "FWD",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 8,
+              "chip": null,
+              "bench_points": 8,
+              "hit": 0
+            }
+          }
+        },
+        {
+          "geese_player": "Torsten",
+          "geese_score": 47,
+          "bbbsas_player": "Pat",
+          "bbbsas_score": 84,
+          "winner": "Big Ben Brexit Sauce Appreciation Society",
+          "detail": {
+            "shared_count": 5,
+            "same_captain": true,
+            "geese": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 334,
+                  "name": "Muharemović",
+                  "team": "LEE",
+                  "pos": "DEF",
+                  "points": 8,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 453,
+                  "name": "Barnes",
+                  "team": "NEW",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 426,
+                  "name": "B.Fernandes",
+                  "team": "MUN",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 366,
+                  "name": "Wirtz",
+                  "team": "LIV",
+                  "pos": "MID",
+                  "points": 3,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 109,
+                  "name": "Verbruggen",
+                  "team": "BHA",
+                  "pos": "GKP",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 249,
+                  "name": "Barry",
+                  "team": "EVE",
+                  "pos": "FWD",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 21,
+              "chip": null,
+              "bench_points": 2,
+              "hit": 0
+            },
+            "bbbsas": {
+              "captain": {
+                "id": 411,
+                "name": "Haaland",
+                "team": "MCI",
+                "pos": "FWD",
+                "points": 6,
+                "playing": true,
+                "multiplier": 2,
+                "haul": 12
+              },
+              "differentials": [
+                {
+                  "id": 166,
+                  "name": "N.Jackson",
+                  "team": "AVL",
+                  "pos": "FWD",
+                  "points": 20,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 124,
+                  "name": "Groß",
+                  "team": "BHA",
+                  "pos": "MID",
+                  "points": 10,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 40,
+                  "name": "Rogers",
+                  "team": "CHE",
+                  "pos": "MID",
+                  "points": 10,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 449,
+                  "name": "Hall",
+                  "team": "NEW",
+                  "pos": "DEF",
+                  "points": 9,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 154,
+                  "name": "Palmer",
+                  "team": "CHE",
+                  "pos": "MID",
+                  "points": 7,
+                  "playing": true,
+                  "multiplier": 1
+                },
+                {
+                  "id": 1,
+                  "name": "Raya",
+                  "team": "ARS",
+                  "pos": "GKP",
+                  "points": 2,
+                  "playing": true,
+                  "multiplier": 1
+                }
+              ],
+              "diff_points": 58,
+              "chip": null,
+              "bench_points": 3,
+              "hit": 0
+            }
+          }
+        }
+      ]
     }
   ],
   "live": {
-    "gw": 15,
-    "status": "live",
-    "first_kickoff": "2026-12-12T15:00:00Z",
+    "gw": 16,
+    "status": "upcoming",
+    "first_kickoff": "2026-12-19T12:30:00Z",
     "fixtures": [
       {
         "geese_player": "Max",
-        "geese_score": 54,
-        "bbbsas_player": "Tej",
-        "bbbsas_score": 65,
-        "leader": "Big Ben Brexit Sauce Appreciation Society",
-        "detail": {
-          "shared_count": 6,
-          "same_captain": true,
-          "geese": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 334,
-                "name": "Muharemović",
-                "team": "LEE",
-                "pos": "DEF",
-                "points": 8,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 109,
-                "name": "Verbruggen",
-                "team": "BHA",
-                "pos": "GKP",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 236,
-                "name": "Dewsbury-Hall",
-                "team": "EVE",
-                "pos": "MID",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 87,
-                "name": "Ajer",
-                "team": "BRE",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 15,
-            "chip": null,
-            "bench_points": 14,
-            "hit": 0
-          },
-          "bbbsas": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 124,
-                "name": "Groß",
-                "team": "BHA",
-                "pos": "MID",
-                "points": 10,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 362,
-                "name": "Jacquet",
-                "team": "LIV",
-                "pos": "DEF",
-                "points": 8,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 504,
-                "name": "Vuskovic",
-                "team": "BHA",
-                "pos": "DEF",
-                "points": 4,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 480,
-                "name": "Gibbs-White",
-                "team": "NFO",
-                "pos": "MID",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 26,
-            "chip": null,
-            "bench_points": 23,
-            "hit": 0
-          }
-        }
+        "geese_score": 0,
+        "bbbsas_player": "Tommi",
+        "bbbsas_score": 0,
+        "leader": "—",
+        "detail": null
       },
       {
         "geese_player": "Phil",
-        "geese_score": 43,
-        "bbbsas_player": "Frej",
-        "bbbsas_score": 71,
-        "leader": "Big Ben Brexit Sauce Appreciation Society",
-        "detail": {
-          "shared_count": 6,
-          "same_captain": false,
-          "geese": {
-            "captain": {
-              "id": 426,
-              "name": "B.Fernandes",
-              "team": "MUN",
-              "pos": "MID",
-              "points": 3,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 6
-            },
-            "differentials": [
-              {
-                "id": 426,
-                "name": "B.Fernandes",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 2
-              },
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 106,
-                "name": "Thiago",
-                "team": "BRE",
-                "pos": "FWD",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 472,
-                "name": "Murillo",
-                "team": "NFO",
-                "pos": "DEF",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 428,
-                "name": "Cunha",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 0,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 11,
-            "chip": "freehit",
-            "bench_points": 0,
-            "hit": 0
-          },
-          "bbbsas": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 40,
-                "name": "Rogers",
-                "team": "CHE",
-                "pos": "MID",
-                "points": 10,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 124,
-                "name": "Groß",
-                "team": "BHA",
-                "pos": "MID",
-                "points": 10,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 362,
-                "name": "Jacquet",
-                "team": "LIV",
-                "pos": "DEF",
-                "points": 8,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 366,
-                "name": "Wirtz",
-                "team": "LIV",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 346,
-                "name": "Calvert-Lewin",
-                "team": "LEE",
-                "pos": "FWD",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 33,
-            "chip": null,
-            "bench_points": 8,
-            "hit": 0
-          }
-        }
+        "geese_score": 0,
+        "bbbsas_player": "Pat",
+        "bbbsas_score": 0,
+        "leader": "—",
+        "detail": null
       },
       {
         "geese_player": "Dorian",
-        "geese_score": 66,
-        "bbbsas_player": "Tommi",
-        "bbbsas_score": 68,
-        "leader": "Big Ben Brexit Sauce Appreciation Society",
-        "detail": {
-          "shared_count": 9,
-          "same_captain": true,
-          "geese": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 4,
-                "name": "Gabriel",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 5,
-            "chip": null,
-            "bench_points": 8,
-            "hit": 0
-          },
-          "bbbsas": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 8,
-                "name": "Calafiori",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 5,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 346,
-                "name": "Calvert-Lewin",
-                "team": "LEE",
-                "pos": "FWD",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 7,
-            "chip": null,
-            "bench_points": 14,
-            "hit": 0
-          }
-        }
+        "geese_score": 0,
+        "bbbsas_player": "Tej",
+        "bbbsas_score": 0,
+        "leader": "—",
+        "detail": null
       },
       {
         "geese_player": "Torsten",
-        "geese_score": 39,
-        "bbbsas_player": "Pat",
-        "bbbsas_score": 82,
-        "leader": "Big Ben Brexit Sauce Appreciation Society",
-        "detail": {
-          "shared_count": 5,
-          "same_captain": true,
-          "geese": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 453,
-                "name": "Barnes",
-                "team": "NEW",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 426,
-                "name": "B.Fernandes",
-                "team": "MUN",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 366,
-                "name": "Wirtz",
-                "team": "LIV",
-                "pos": "MID",
-                "points": 3,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 109,
-                "name": "Verbruggen",
-                "team": "BHA",
-                "pos": "GKP",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 346,
-                "name": "Calvert-Lewin",
-                "team": "LEE",
-                "pos": "FWD",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 249,
-                "name": "Barry",
-                "team": "EVE",
-                "pos": "FWD",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 15,
-            "chip": null,
-            "bench_points": 10,
-            "hit": 0
-          },
-          "bbbsas": {
-            "captain": {
-              "id": 411,
-              "name": "Haaland",
-              "team": "MCI",
-              "pos": "FWD",
-              "points": 6,
-              "playing": true,
-              "multiplier": 2,
-              "haul": 12
-            },
-            "differentials": [
-              {
-                "id": 166,
-                "name": "N.Jackson",
-                "team": "AVL",
-                "pos": "FWD",
-                "points": 20,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 40,
-                "name": "Rogers",
-                "team": "CHE",
-                "pos": "MID",
-                "points": 10,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 124,
-                "name": "Groß",
-                "team": "BHA",
-                "pos": "MID",
-                "points": 10,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 449,
-                "name": "Hall",
-                "team": "NEW",
-                "pos": "DEF",
-                "points": 9,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 154,
-                "name": "Palmer",
-                "team": "CHE",
-                "pos": "MID",
-                "points": 7,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 2,
-                "playing": true,
-                "multiplier": 1
-              }
-            ],
-            "diff_points": 58,
-            "chip": null,
-            "bench_points": 5,
-            "hit": 0
-          }
-        }
+        "geese_score": 0,
+        "bbbsas_player": "Frej",
+        "bbbsas_score": 0,
+        "leader": "—",
+        "detail": null
       }
     ],
     "provisional_geese": 0,
-    "provisional_bbbsas": 4,
-    "provisional_score": "0–4"
+    "provisional_bbbsas": 0,
+    "provisional_score": "0–0"
   }
 }

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1020">
+<title>Season Wrapped — FPL Geese vs Big Brexit Sauce</title>
+<meta name="description" content="The 2026/27 head-to-head season in numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1020; --paper:#f2f5fb; --geese:#1f8ef1; --sauce:#d97706;
+    --display:Anton,"Arial Narrow",sans-serif;
+    --body:Inter,system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:var(--body);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+
+  /* Each stat gets a whole screen and a flat field of colour. No cards here:
+     the colour block is the container. */
+  main{scroll-snap-type:y mandatory;overflow-y:auto;height:100vh}
+  .panel{scroll-snap-align:start;min-height:100vh;display:flex;
+    flex-direction:column;justify-content:center;padding:84px 7vw;
+    background:var(--field,var(--ink));position:relative}
+  .panel.dark{--field:var(--ink)}
+
+  .kicker{font-size:15px;font-weight:600;letter-spacing:.01em;opacity:.72;
+    margin-bottom:14px}
+  .huge{font-family:var(--display);font-weight:400;line-height:.86;
+    font-size:clamp(52px,13vw,148px);letter-spacing:-.01em}
+  .vast{font-family:var(--display);font-weight:400;line-height:.82;
+    font-size:clamp(84px,26vw,300px);letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums}
+  .lede{font-size:clamp(17px,2.4vw,22px);max-width:30ch;margin-top:22px;
+    opacity:.88}
+  .foot{font-size:15px;opacity:.7;margin-top:28px;max-width:38ch}
+
+  /* Hero */
+  .hero{--field:var(--ink)}
+  .hero .line{font-family:var(--display);font-size:clamp(40px,9vw,104px);
+    line-height:.9}
+  .scoreline{display:flex;align-items:baseline;gap:clamp(14px,4vw,46px);
+    margin:clamp(14px,3vw,26px) 0}
+  .scoreline span{font-family:var(--display);
+    font-size:clamp(90px,24vw,260px);line-height:.8;
+    font-variant-numeric:tabular-nums}
+  .scoreline .dash{font-size:clamp(56px,14vw,150px);opacity:.38;
+    align-self:center;line-height:1}
+  .roster{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;
+    font-size:clamp(17px,2.6vw,24px);font-weight:600}
+  .runnerup{margin-top:30px;font-size:15px;opacity:.65}
+
+  /* Numbers row */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,5vw,56px);
+    margin-top:30px}
+  .trio b{font-family:var(--display);font-weight:400;display:block;
+    font-size:clamp(40px,9vw,92px);line-height:.9;font-variant-numeric:tabular-nums}
+  .trio span{font-size:14px;opacity:.75;display:block;margin-top:8px}
+
+  /* Chart */
+  .chartwrap{margin-top:26px;width:100%}
+  .chartwrap svg{width:100%;height:auto}
+  .race{stroke-dasharray:4000;stroke-dashoffset:4000}
+  .dot{opacity:0}
+  .drawn .race{animation:draw 1.6s cubic-bezier(.4,0,.2,1) forwards}
+  .drawn .dot{animation:pop .3s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{to{opacity:1}}
+  .legend{display:flex;gap:24px;margin-top:16px;font-size:15px}
+  .legend i{display:inline-block;width:22px;height:5px;border-radius:3px;
+    margin-right:9px;vertical-align:middle}
+
+  /* Score lists */
+  .scores{list-style:none;padding:0;margin-top:28px;display:flex;flex-direction:column;
+    gap:12px;max-width:520px}
+  .scores li{display:flex;align-items:baseline;gap:14px;
+    border-top:1px solid rgba(255,255,255,.28);padding-top:11px;
+    font-size:clamp(17px,2.6vw,21px)}
+  .scores b{font-family:var(--display);font-weight:400;
+    font-size:clamp(23px,4vw,32px);font-variant-numeric:tabular-nums}
+  .scores span{margin-left:auto;font-size:14px;opacity:.72}
+
+  /* Player cards — the one place cards are right, because these are
+     eight comparable records meant to be read side by side. */
+  .cardwrap{scroll-snap-align:start;padding:84px 7vw 100px;background:var(--ink)}
+  .cardwrap h2{font-family:var(--display);font-weight:400;
+    font-size:clamp(40px,8vw,84px);line-height:.9}
+  .cards{display:grid;gap:14px;margin-top:30px;
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .card{border:1px solid rgba(242,245,251,.16);padding:20px 22px 18px}
+  .card-top{display:flex;align-items:baseline;gap:12px;
+    border-bottom:1px solid rgba(242,245,251,.16);padding-bottom:13px}
+  .pos{font-family:var(--display);font-size:30px;line-height:1}
+  .card h3{font-size:23px;font-weight:700;flex:1}
+  .wdl{font-family:var(--display);font-size:23px;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .wdl i{font-style:normal;font-size:13px;opacity:.55;margin-right:4px}
+  .card dl{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px;margin-top:15px}
+  .card dl .wide{grid-column:1/-1}
+  .card dt{font-size:12.5px;opacity:.62;margin-bottom:2px}
+  .card dd{font-family:var(--display);font-weight:400;font-size:27px;
+    line-height:1;font-variant-numeric:tabular-nums}
+  .card dd small{font-family:var(--body);font-size:12px;opacity:.6;
+    margin-left:6px;font-weight:500}
+  .card dd.sm{font-family:var(--body);font-size:14.5px;font-weight:500;
+    line-height:1.35}
+
+  /* Close */
+  .close{--field:var(--ink);text-align:left}
+  .backlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .backlinks a{color:var(--paper);text-decoration:none;font-size:15px;
+    border:1px solid rgba(242,245,251,.3);border-radius:999px;padding:9px 17px}
+  .backlinks a:hover,.backlinks a:focus-visible{background:rgba(242,245,251,.1)}
+  a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--paper);
+    outline-offset:3px}
+
+  /* Panels on a colour field use dark ink for contrast. */
+  .panel[style*="--field:#1f8ef1"],.panel[style*="--field:#d97706"]{color:#0a1020}
+  .panel[style*="--field:#1f8ef1"] .scores li,
+  .panel[style*="--field:#d97706"] .scores li{border-color:rgba(10,16,32,.3)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .race{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+    .dot{opacity:1;animation:none}
+  }
+  @media (max-width:560px){
+    .trio{grid-template-columns:1fr;gap:22px}
+    .trio b{font-size:56px}
+    .panel{padding:72px 8vw}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="panel hero">
+    <p class="kicker">The 2026/27 head-to-head season</p>
+    <p class="line" style="color:#1f8ef1">FPL Geese</p>
+    <p class="line">win the league</p>
+    <div class="scoreline">
+      <span style="color:#1f8ef1">40</span>
+      <span class="dash">–</span>
+      <span style="color:#d97706">22</span>
+    </div>
+    <div class="roster"><span>Max</span><span>Phil</span><span>Dorian</span><span>Torsten</span></div>
+    <p class="runnerup">Sealed in gameweek 16, with 4 to play.</p>
+  </section>
+
+  <section class="panel dark">
+    <p class="kicker">What it took</p>
+    <h2 class="huge">16 weeks,<br>64 head-to-heads</h2>
+    <div class="trio">
+      <div><b>8,342</b><span>fantasy points scored between the eight of you</span></div>
+      <div><b>4</b><span>clean sweeps, where one side took all four</span></div>
+      <div><b>2</b><span>fixtures finished dead level</span></div>
+    </div>
+  </section>
+
+  <section class="panel dark" id="race">
+    <p class="kicker">How it was won</p>
+    <h2 class="huge">Level at 4.<br>Gone by 16.</h2>
+    <p class="lede">Big Brexit Sauce were still level after gameweek 4. They never led again.</p>
+    <div class="chartwrap"><svg viewBox="0 0 1000 420" role="img" aria-label="Cumulative head-to-head points by gameweek"><line x1="56" y1="374.0" x2="972" y2="374.0" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="44" y="380.0" text-anchor="end" fill="rgba(255,255,255,.5)" font-size="17">0</text><line x1="56" y1="287.5" x2="972" y2="287.5" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="44" y="293.5" text-anchor="end" fill="rgba(255,255,255,.5)" font-size="17">10</text><line x1="56" y1="201.0" x2="972" y2="201.0" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="44" y="207.0" text-anchor="end" fill="rgba(255,255,255,.5)" font-size="17">20</text><line x1="56" y1="114.5" x2="972" y2="114.5" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="44" y="120.5" text-anchor="end" fill="rgba(255,255,255,.5)" font-size="17">30</text><line x1="56" y1="28.0" x2="972" y2="28.0" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="44" y="34.0" text-anchor="end" fill="rgba(255,255,255,.5)" font-size="17">40</text><text x="56.0" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">1</text><text x="178.1" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">3</text><text x="300.3" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">5</text><text x="422.4" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">7</text><text x="544.5" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">9</text><text x="666.7" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">11</text><text x="788.8" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">13</text><text x="910.9" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">15</text><text x="972.0" y="406" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="17">16</text><line x1="972.0" y1="28" x2="972.0" y2="374" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="7 7"/><text x="964.0" y="20" text-anchor="end" fill="#fff" font-size="18" font-weight="700">won here</text><polyline class="race" points="56.0,356.7 117.1,339.4 178.1,330.8 239.2,304.8 300.3,296.2 361.3,278.9 422.4,270.2 483.5,252.9 544.5,244.2 605.6,244.2 666.7,235.6 727.7,226.9 788.8,218.3 849.9,218.3 910.9,183.7 972.0,183.7" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.1s"/><circle class="dot" cx="972.0" cy="183.7" r="10" fill="#d97706" style="animation-delay:1.5s"/><polyline class="race" points="56.0,365.3 117.1,348.1 178.1,322.1 239.2,313.4 300.3,287.5 361.3,270.2 422.4,252.9 483.5,235.6 544.5,209.7 605.6,175.1 666.7,149.1 727.7,123.2 788.8,97.2 849.9,62.6 910.9,62.6 972.0,28.0" fill="none" stroke="#1f8ef1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.1s"/><circle class="dot" cx="972.0" cy="28.0" r="10" fill="#1f8ef1" style="animation-delay:1.5s"/></svg></div>
+    <div class="legend">
+      <span><i style="background:#1f8ef1"></i>FPL Geese</span>
+      <span><i style="background:#d97706"></i>Big Brexit Sauce</span>
+    </div>
+  </section>
+
+  <section class="panel" style="--field:#d97706">
+    <p class="kicker">Highest score of the season</p>
+    <p class="vast">135</p>
+    <p class="lede"><b>Tej</b>, gameweek 2, beating Phil
+      who managed 104.</p>
+    <p class="foot">It did not set the tone. Tej finished
+      5&ndash;0&ndash;11,
+      3rd
+      of four.</p>
+  </section>
+
+  <section class="panel" style="--field:#1f8ef1">
+    <p class="kicker">The margins</p>
+    <h2 class="huge">3 wins by a single point</h2>
+    <p class="lede">Every one of them Max's. Nobody else in the league managed more than one.</p>
+    <ul class="scores"><li>Max <b>81–80</b> Tommi<span>gameweek 4</span></li><li>Max <b>77–76</b> Tej<span>gameweek 7</span></li><li>Max <b>36–35</b> Tej<span>gameweek 11</span></li></ul>
+  </section>
+  <section class="panel" style="--field:#1f8ef1">
+    <p class="kicker">Longest winning run</p>
+    <p class="vast">7</p>
+    <p class="lede"><b>Torsten</b> went 7 gameweeks
+      without losing a head-to-head, up to gameweek 14.</p>
+  </section>
+
+  <section class="panel dark">
+    <p class="kicker">Longest losing run</p>
+    <p class="vast" style="color:#d97706">7</p>
+    <p class="lede">Pat and Frej both lost
+      7 in a row. Neither won a
+      single week in between.</p>
+    <ul class="scores">
+      <li>Pat<b>7</b><span>ending gameweek 14</span></li><li>Frej<b>7</b><span>ending gameweek 12</span></li><li>Tej<b>6</b><span>ending gameweek 14</span></li>
+    </ul>
+  </section>
+
+  <section class="panel dark">
+    <p class="kicker">Biggest hammering</p>
+    <h2 class="huge">125&ndash;83</h2>
+    <p class="lede"><b>Torsten</b> beat <b>Frej</b> by 42 points
+      in gameweek 16 — the widest any fixture got all season.</p>
+  </section>
+
+  <section class="panel" style="--field:#1f8ef1">
+    <p class="kicker">Points left on the bench</p>
+    <p class="vast">227</p>
+    <p class="lede"><b>Max</b> benched more points than anyone —
+      an average of 14 a week, sat watching.</p>
+  </section>
+
+  <section class="panel dark">
+    <p class="kicker">The armband</p>
+    <h2 class="huge">Haaland wore it<br>83 times</h2>
+    <p class="lede">Out of 128 captain picks across the league, that is
+      65%. So much for differentials.</p>
+  </section>
+
+  <div class="cardwrap">
+    <h2>Everyone's season</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#1f8ef1">1</span>
+          <h3>Torsten</h3>
+          <span class="wdl">12<i>W</i> 0<i>D</i> 4<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,079</dd></div>
+          <div><dt>Average week</dt><dd>67</dd></div>
+          <div><dt>Best week</dt><dd>125<small>gw 16</small></dd></div>
+          <div><dt>Best run</dt><dd>7<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>1<small>loss</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>188</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Pat beat them 2 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 11 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#1f8ef1">2</span>
+          <h3>Max</h3>
+          <span class="wdl">12<i>W</i> 0<i>D</i> 4<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,053</dd></div>
+          <div><dt>Average week</dt><dd>66</dd></div>
+          <div><dt>Best week</dt><dd>107<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>6<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>1<small>loss</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>227</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Tommi beat them 2 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 10 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#1f8ef1">3</span>
+          <h3>Phil</h3>
+          <span class="wdl">9<i>W</i> 1<i>D</i> 6<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,062</dd></div>
+          <div><dt>Average week</dt><dd>66</dd></div>
+          <div><dt>Best week</dt><dd>104<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>5<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>3<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>136</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Frej beat them 2 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 8 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#1f8ef1">4</span>
+          <h3>Dorian</h3>
+          <span class="wdl">7<i>W</i> 1<i>D</i> 8<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,064</dd></div>
+          <div><dt>Average week</dt><dd>66</dd></div>
+          <div><dt>Best week</dt><dd>114<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>2<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>3<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>111</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Frej beat them 3 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 14 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#d97706">5</span>
+          <h3>Tommi</h3>
+          <span class="wdl">6<i>W</i> 2<i>D</i> 8<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,031</dd></div>
+          <div><dt>Average week</dt><dd>64</dd></div>
+          <div><dt>Best week</dt><dd>127<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>2<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>4<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>112</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Torsten beat them 3 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 13 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#d97706">6</span>
+          <h3>Frej</h3>
+          <span class="wdl">6<i>W</i> 0<i>D</i> 10<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>977</dd></div>
+          <div><dt>Average week</dt><dd>61</dd></div>
+          <div><dt>Best week</dt><dd>101<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>3<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>7<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>127</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Max beat them 4 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 10 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#d97706">7</span>
+          <h3>Tej</h3>
+          <span class="wdl">5<i>W</i> 0<i>D</i> 11<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,050</dd></div>
+          <div><dt>Average week</dt><dd>66</dd></div>
+          <div><dt>Best week</dt><dd>135<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>1<small>win</small></dd></div>
+          <div><dt>Worst run</dt><dd>6<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>154</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Torsten beat them 4 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 8 weeks</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="pos" style="color:#d97706">8</span>
+          <h3>Pat</h3>
+          <span class="wdl">5<i>W</i> 0<i>D</i> 11<i>L</i></span>
+        </div>
+        <dl>
+          <div><dt>Points</dt><dd>1,026</dd></div>
+          <div><dt>Average week</dt><dd>64</dd></div>
+          <div><dt>Best week</dt><dd>107<small>gw 2</small></dd></div>
+          <div><dt>Best run</dt><dd>2<small>wins</small></dd></div>
+          <div><dt>Worst run</dt><dd>7<small>losses</small></dd></div>
+          <div><dt>Left on the bench</dt><dd>152</dd></div>
+          <div class="wide"><dt>Least favourite opponent</dt>
+            <dd class="sm">Max beat them 3 times</dd></div>
+          <div class="wide"><dt>Captained most</dt>
+            <dd class="sm">Haaland, 9 weeks</dd></div>
+        </dl>
+      </article></div>
+  </div>
+
+  <section class="panel close">
+    <p class="kicker">That's the season</p>
+    <h2 class="huge" style="color:#1f8ef1">FPL Geese<br>40&ndash;22</h2>
+    <p class="lede">Four gameweeks left to play for pride.</p>
+    <div class="backlinks">
+      <a href="index.html">Live dashboard</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="stories.html">Season Story</a>
+    </div>
+  </section>
+
+</main>
+<script>
+  // The chart draws itself when you reach it — the one bit of motion here,
+  // because it shows the season actually happening.
+  var race = document.getElementById('race');
+  if (race && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('drawn'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 }).observe(race);
+  } else if (race) { race.classList.add('drawn'); }
+</script>
+</body>
+</html>

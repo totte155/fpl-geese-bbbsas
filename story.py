@@ -537,7 +537,8 @@ def build_archive(d, site_url=""):
                  '<p>Each week\'s write-up appears here once the gameweek is over.</p></div>']
 
     back = ('<a class="back" href="index.html">&larr; Live dashboard</a>'
-            '<a class="back" href="fixtures.html">Fixtures &rsaquo;</a>')
+            '<a class="back" href="fixtures.html">Fixtures &rsaquo;</a>'
+            '<a class="back" href="wrapped.html">Wrapped &rsaquo;</a>')
 
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -686,7 +687,8 @@ def build_fixtures(d, site_url=""):
       </div>''')
 
     back = ('<a class="back" href="index.html">&larr; Live dashboard</a>'
-            '<a class="back" href="stories.html">Season Story &rsaquo;</a>')
+            '<a class="back" href="stories.html">Season Story &rsaquo;</a>'
+            '<a class="back" href="wrapped.html">Wrapped &rsaquo;</a>')
     g_tot, b_tot = d["totals"]["geese"], d["totals"]["bbbsas"]
     played_n = len(results)
 

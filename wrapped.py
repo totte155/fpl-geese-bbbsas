@@ -177,6 +177,51 @@ def race_svg(s, w=1000, h=420):
 
 
 # ----------------------------------------------------------------- the page
+def load_loyalty(path="loyalty.json"):
+    """Optional: runs of starting a player who kept returning nothing.
+
+    Produced by loyalty.py, which reads real squads from the FPL API —
+    data.json only stores differentials, so it can't answer this on its own.
+    """
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def loyalty_panel(L, P):
+    if not L or not L.get("runs"):
+        return ""
+    top = L["runs"][0]
+    c = GEESE_C if P[top["manager"]]["side"] == "geese" else SAUCE_C
+    weeks = "".join(
+        f'<li><span class="gw">gw {g}</span><b>{p}</b></li>'
+        for g, p in zip(top["gws"], top["points"]))
+    others = "".join(
+        f'<li>{r["manager"]} and {r["player"]}<b>{r["length"]}</b>'
+        f'<span>weeks, {r["total"]} points</span></li>'
+        for r in L["runs"][1:4])
+    worst = (L.get("workhorses") or [None])[0]
+    worst_line = ""
+    if worst:
+        worst_line = (f'<p class="foot">Across the whole season the thinnest return '
+                      f'belongs to {worst["manager"]}\u2019s {worst["player"]}: '
+                      f'{worst["starts"]} starts for {worst["total"]} points, '
+                      f'{worst["blanks"]} of them blanks.</p>')
+    return f"""
+  <section class="panel" style="--field:{c}">
+    <p class="kicker">Blind loyalty</p>
+    <h2 class="huge">{top['length']} weeks.<br>{top['total']} points.</h2>
+    <p class="lede"><b>{top['manager']}</b> started <b>{top['player']}</b> every
+      week from gameweek {top['gws'][0]} to {top['gws'][-1]}. This is what
+      {top['player']} gave back.</p>
+    <ul class="ticks">{weeks}</ul>
+    <p class="kicker" style="margin-top:34px">Others who wouldn\u2019t let go</p>
+    <ul class="scores">{others}</ul>
+    {worst_line}
+  </section>"""
+
+
 def build(d, s):
     P, rank = s["P"], s["rank"]
     champ_c = GEESE_C if s["champ_side"] == "geese" else SAUCE_C
@@ -336,6 +381,15 @@ def build(d, s):
   .legend i{{display:inline-block;width:22px;height:5px;border-radius:3px;
     margin-right:9px;vertical-align:middle}}
 
+  /* Week-by-week return strip */
+  .ticks{{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:26px}}
+  .ticks li{{display:flex;flex-direction:column;align-items:center;gap:3px;
+    min-width:66px;padding:11px 8px 9px;border:1px solid rgba(10,16,32,.28)}}
+  .ticks .gw{{font-size:12px;opacity:.7}}
+  .ticks b{{font-family:var(--display);font-weight:400;font-size:34px;
+    line-height:1;font-variant-numeric:tabular-nums}}
+
   /* Score lists */
   .scores{{list-style:none;padding:0;margin-top:28px;display:flex;flex-direction:column;
     gap:12px;max-width:520px}}
@@ -445,6 +499,7 @@ def build(d, s):
       of four.</p>
   </section>
 {lucky_block}
+{loyalty_panel(load_loyalty(), P)}
   <section class="panel" style="--field:{GEESE_C if hottest['side']=='geese' else SAUCE_C}">
     <p class="kicker">Longest winning run</p>
     <p class="vast">{hottest['wstreak']}</p>

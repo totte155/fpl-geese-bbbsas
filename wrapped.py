@@ -102,6 +102,59 @@ def analyse(d):
         if (g["cum_geese"] - g["cum_bbbsas"]) * (1 if g_tot > b_tot else -1) <= 0:
             turned = g["gw"]
 
+    # Feast and famine: the highest and lowest scoring gameweeks overall.
+    week_total = {g["gw"]: sum(f["geese_score"] + f["bbbsas_score"]
+                               for f in g["fixtures"]) for g in gws}
+    fat_gw = max(week_total, key=week_total.get)
+    lean_gw = min(week_total, key=week_total.get)
+    tons_that_lost = [w for w in weekly
+                      if w["gw"] == fat_gw and w["score"] >= 100
+                      and w["score"] < w["opp_score"]]
+
+    # Captains that actively cost points.
+    minus_caps = []
+    same_cap = 0
+    for g in gws:
+        for f in g["fixtures"]:
+            det = f.get("detail") or {}
+            if det.get("same_captain"):
+                same_cap += 1
+            for key, who in (("geese", f["geese_player"]),
+                             ("bbbsas", f["bbbsas_player"])):
+                c = (det.get(key) or {}).get("captain") or {}
+                if c and c.get("haul", 99) < 0:
+                    minus_caps.append({"who": who, "name": c["name"],
+                                       "haul": c["haul"], "gw": g["gw"]})
+
+    # Defeats where their own bench outscored the margin. Note this does not
+    # mean they would have won — the opponent had a bench too — so the page
+    # only ever says the bench beat the margin.
+    near = Counter()
+    for g in gws:
+        for f in g["fixtures"]:
+            det = f.get("detail") or {}
+            for key, who, mine, theirs in (
+                    ("geese", f["geese_player"], f["geese_score"], f["bbbsas_score"]),
+                    ("bbbsas", f["bbbsas_player"], f["bbbsas_score"], f["geese_score"])):
+                blk = det.get(key) or {}
+                if mine < theirs and (blk.get("bench_points") or 0) > theirs - mine:
+                    near[who] += 1
+
+    # Pairings one player owned outright.
+    pair = defaultdict(lambda: [0, 0, 0])
+    for g in gws:
+        for f in g["fixtures"]:
+            k = (f["geese_player"], f["bbbsas_player"])
+            if f["winner"] == d["teams"]["geese"]["name"]: pair[k][0] += 1
+            elif f["winner"] == d["teams"]["bbbsas"]["name"]: pair[k][2] += 1
+            else: pair[k][1] += 1
+    whitewash = [{"a": k[0], "b": k[1], "n": max(v[0], v[2]),
+                  "winner": k[0] if v[0] > v[2] else k[1],
+                  "loser": k[1] if v[0] > v[2] else k[0]}
+                 for k, v in pair.items()
+                 if max(v[0], v[2]) >= 4 and min(v[0], v[2]) == 0 and v[1] == 0]
+    whitewash.sort(key=lambda x: -x["n"])
+
     league_caps = Counter()
     for r in P.values():
         league_caps.update(r["caps"])
@@ -111,6 +164,9 @@ def analyse(d):
         "played": played, "remaining": remaining, "last_gw": d["last_gameweek"],
         "g_tot": g_tot, "b_tot": b_tot, "lead": lead, "clinch": clinch,
         "turned": turned,
+        "fat_gw": fat_gw, "lean_gw": lean_gw, "week_total": week_total,
+        "tons_that_lost": tons_that_lost, "minus_caps": minus_caps,
+        "same_cap": same_cap, "near": near, "whitewash": whitewash,
         "champ": "FPL Geese" if g_tot > b_tot else "Big Brexit Sauce",
         "champ_side": "geese" if g_tot > b_tot else "bbbsas",
         "total_points": sum(r["pts"] for r in P.values()),
@@ -244,6 +300,78 @@ def build(d, s):
     op_by = Counter(f["geese"] if f["gs"] > f["bs"] else f["bbbsas"]
                     for f in s["onepointers"])
     lucky = op_by.most_common(1)[0] if op_by else None
+
+    # Captain who actively cost points
+    mc = s["minus_caps"][0] if s["minus_caps"] else None
+    minus_panel = ""
+    if mc:
+        sharers = sorted({m["who"] for m in s["minus_caps"]
+                          if m["gw"] == mc["gw"] and m["name"] == mc["name"]})
+        who_txt = (" and ".join(sharers) + " both" if len(sharers) == 2
+                   else ", ".join(sharers[:-1]) + " and " + sharers[-1] + " all"
+                   if len(sharers) > 2 else sharers[0])
+        minus_panel = f"""
+  <section class="panel dark">
+    <p class="kicker">The armband at its worst</p>
+    <p class="vast" style="color:{SAUCE_C}">{mc['haul']}</p>
+    <p class="lede">{who_txt} handed the captaincy to <b>{mc['name']}</b> in
+      gameweek {mc['gw']}. He finished the week on minus one. Doubled, that is
+      {mc['haul']} — a captain who cost them points.</p>
+  </section>"""
+
+    # Feast and famine
+    fat, lean = s["fat_gw"], s["lean_gw"]
+    fat_t, lean_t = s["week_total"][fat], s["week_total"][lean]
+    tons = s["tons_that_lost"]
+    tons_line = ""
+    if tons:
+        names = ", ".join(sorted(t["player"] for t in tons))
+        tons_line = (f'<p class="foot">{names} all passed 100 that week '
+                     f'and all lost anyway.</p>')
+    feast_panel = f"""
+  <section class="panel dark">
+    <p class="kicker">Feast and famine</p>
+    <h2 class="huge">{fat_t:,} points<br>in one week</h2>
+    <p class="lede">Gameweek {fat} was the best football any of you played.
+      Gameweek {lean} produced {lean_t:,} between the eight of you — barely a
+      third of it.</p>
+    {tons_line}
+  </section>"""
+
+    # Bench that beat the margin
+    bench_panel = ""
+    if s["near"]:
+        who, n = s["near"].most_common(1)[0]
+        r = P[who]
+        c = GEESE_C if r["side"] == "geese" else SAUCE_C
+        bench_panel = f"""
+  <section class="panel" style="--field:{c}">
+    <p class="kicker">So close it hurt</p>
+    <p class="vast">{n}</p>
+    <p class="lede">{n} of <b>{who}</b>&rsquo;s {r['l']} defeats were by a smaller
+      margin than their own bench scored that week.</p>
+    <p class="foot">Not that it would have saved them — everyone had a bench.
+      It just means the right eleven was sitting there each time.</p>
+  </section>"""
+
+    # A pairing someone never lost
+    ww = s["whitewash"][0] if s["whitewash"] else None
+    ww_panel = ""
+    if ww:
+        c = GEESE_C if P[ww["winner"]]["side"] == "geese" else SAUCE_C
+        extra = ""
+        if len(s["whitewash"]) > 1:
+            o = s["whitewash"][1]
+            extra = (f'<p class="foot">{o["winner"]} did the same to '
+                     f'{o["loser"]}, {o["n"]}&ndash;0.</p>')
+        ww_panel = f"""
+  <section class="panel" style="--field:{c}">
+    <p class="kicker">Owned</p>
+    <h2 class="huge">{ww['winner']} {ww['n']}<br>{ww['loser']} 0</h2>
+    <p class="lede">They met {ww['n']} times. {ww['loser']} never took a
+      single one.</p>
+    {extra}
+  </section>"""
 
     cap_name, cap_n = s["league_caps"]
     cap_pct = round(cap_n / s["cap_slots"] * 100) if s["cap_slots"] else 0
@@ -500,6 +628,8 @@ def build(d, s):
   </section>
 {lucky_block}
 {loyalty_panel(load_loyalty(), P)}
+{minus_panel}
+{bench_panel}
   <section class="panel" style="--field:{GEESE_C if hottest['side']=='geese' else SAUCE_C}">
     <p class="kicker">Longest winning run</p>
     <p class="vast">{hottest['wstreak']}</p>
@@ -537,8 +667,12 @@ def build(d, s):
     <h2 class="huge">{cap_name} wore it<br>{cap_n} times</h2>
     <p class="lede">Out of {s['cap_slots']} captain picks across the league, that is
       {cap_pct}%. So much for differentials.</p>
+    <p class="foot">In {s['same_cap']} of the {s['fixture_count']} head-to-heads
+      both managers picked the same captain, so it cancelled out entirely.</p>
   </section>
 
+{feast_panel}
+{ww_panel}
   <div class="cardwrap">
     <h2>Everyone's season</h2>
     <div class="cards">{cards}</div>

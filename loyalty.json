@@ -1,0 +1,689 @@
+{
+  "blank_at": 2,
+  "gameweeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "runs": [
+    {
+      "manager": "Phil",
+      "player": "Donnarumma",
+      "club": "MCI",
+      "length": 6,
+      "gws": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "points": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "total": 8,
+      "starts": 12
+    },
+    {
+      "manager": "Max",
+      "player": "Mbeumo",
+      "club": "MUN",
+      "length": 5,
+      "gws": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "points": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "total": 7,
+      "starts": 12
+    },
+    {
+      "manager": "Frej",
+      "player": "Gvardiol",
+      "club": "MCI",
+      "length": 4,
+      "gws": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "points": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "total": 3,
+      "starts": 5
+    },
+    {
+      "manager": "Pat",
+      "player": "Wissa",
+      "club": "NEW",
+      "length": 4,
+      "gws": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "points": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "total": 5,
+      "starts": 4
+    },
+    {
+      "manager": "Tej",
+      "player": "Wissa",
+      "club": "NEW",
+      "length": 4,
+      "gws": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "points": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "total": 5,
+      "starts": 5
+    },
+    {
+      "manager": "Tommi",
+      "player": "Mbeumo",
+      "club": "MUN",
+      "length": 4,
+      "gws": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "points": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "total": 6,
+      "starts": 9
+    },
+    {
+      "manager": "Max",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "length": 4,
+      "gws": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 7
+    },
+    {
+      "manager": "Phil",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "length": 4,
+      "gws": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 8
+    },
+    {
+      "manager": "Dorian",
+      "player": "B.Fernandes",
+      "club": "MUN",
+      "length": 4,
+      "gws": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 7
+    },
+    {
+      "manager": "Dorian",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "length": 4,
+      "gws": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 8
+    },
+    {
+      "manager": "Tommi",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "length": 4,
+      "gws": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 8
+    },
+    {
+      "manager": "Frej",
+      "player": "N.Jackson",
+      "club": "AVL",
+      "length": 4,
+      "gws": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "total": 7,
+      "starts": 7
+    },
+    {
+      "manager": "Pat",
+      "player": "Palmer",
+      "club": "CHE",
+      "length": 4,
+      "gws": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 8,
+      "starts": 15
+    },
+    {
+      "manager": "Frej",
+      "player": "Palmer",
+      "club": "CHE",
+      "length": 4,
+      "gws": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 8,
+      "starts": 6
+    },
+    {
+      "manager": "Frej",
+      "player": "Schade",
+      "club": "BRE",
+      "length": 3,
+      "gws": [
+        6,
+        7,
+        8
+      ],
+      "points": [
+        1,
+        0,
+        2
+      ],
+      "total": 3,
+      "starts": 6
+    },
+    {
+      "manager": "Phil",
+      "player": "Wissa",
+      "club": "NEW",
+      "length": 3,
+      "gws": [
+        4,
+        5,
+        6
+      ],
+      "points": [
+        2,
+        0,
+        2
+      ],
+      "total": 4,
+      "starts": 3
+    },
+    {
+      "manager": "Dorian",
+      "player": "Raya",
+      "club": "ARS",
+      "length": 3,
+      "gws": [
+        11,
+        12,
+        13
+      ],
+      "points": [
+        1,
+        2,
+        2
+      ],
+      "total": 5,
+      "starts": 15
+    },
+    {
+      "manager": "Dorian",
+      "player": "Tavernier",
+      "club": "BOU",
+      "length": 3,
+      "gws": [
+        13,
+        14,
+        15
+      ],
+      "points": [
+        1,
+        2,
+        2
+      ],
+      "total": 5,
+      "starts": 8
+    },
+    {
+      "manager": "Tommi",
+      "player": "Tavernier",
+      "club": "BOU",
+      "length": 3,
+      "gws": [
+        13,
+        14,
+        15
+      ],
+      "points": [
+        1,
+        2,
+        2
+      ],
+      "total": 5,
+      "starts": 8
+    },
+    {
+      "manager": "Pat",
+      "player": "Raya",
+      "club": "ARS",
+      "length": 3,
+      "gws": [
+        11,
+        12,
+        13
+      ],
+      "points": [
+        1,
+        2,
+        2
+      ],
+      "total": 5,
+      "starts": 15
+    },
+    {
+      "manager": "Frej",
+      "player": "Raya",
+      "club": "ARS",
+      "length": 3,
+      "gws": [
+        11,
+        12,
+        13
+      ],
+      "points": [
+        1,
+        2,
+        2
+      ],
+      "total": 5,
+      "starts": 11
+    },
+    {
+      "manager": "Tej",
+      "player": "Mbeumo",
+      "club": "MUN",
+      "length": 3,
+      "gws": [
+        8,
+        9,
+        10
+      ],
+      "points": [
+        2,
+        1,
+        2
+      ],
+      "total": 5,
+      "starts": 6
+    },
+    {
+      "manager": "Max",
+      "player": "Haaland",
+      "club": "MCI",
+      "length": 3,
+      "gws": [
+        9,
+        10,
+        11
+      ],
+      "points": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "starts": 14
+    },
+    {
+      "manager": "Phil",
+      "player": "Haaland",
+      "club": "MCI",
+      "length": 3,
+      "gws": [
+        9,
+        10,
+        11
+      ],
+      "points": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "starts": 14
+    },
+    {
+      "manager": "Dorian",
+      "player": "Haaland",
+      "club": "MCI",
+      "length": 3,
+      "gws": [
+        9,
+        10,
+        11
+      ],
+      "points": [
+        2,
+        2,
+        2
+      ],
+      "total": 6,
+      "starts": 16
+    }
+  ],
+  "workhorses": [
+    {
+      "manager": "Tej",
+      "player": "Palmer",
+      "club": "CHE",
+      "starts": 10,
+      "total": 31,
+      "per_start": 3.1,
+      "blanks": 7
+    },
+    {
+      "manager": "Phil",
+      "player": "Donnarumma",
+      "club": "MCI",
+      "starts": 12,
+      "total": 38,
+      "per_start": 3.2,
+      "blanks": 7
+    },
+    {
+      "manager": "Torsten",
+      "player": "Palmer",
+      "club": "CHE",
+      "starts": 9,
+      "total": 30,
+      "per_start": 3.3,
+      "blanks": 6
+    },
+    {
+      "manager": "Tommi",
+      "player": "Mbeumo",
+      "club": "MUN",
+      "starts": 9,
+      "total": 31,
+      "per_start": 3.4,
+      "blanks": 7
+    },
+    {
+      "manager": "Phil",
+      "player": "Palmer",
+      "club": "CHE",
+      "starts": 8,
+      "total": 28,
+      "per_start": 3.5,
+      "blanks": 5
+    },
+    {
+      "manager": "Torsten",
+      "player": "Rogers",
+      "club": "CHE",
+      "starts": 8,
+      "total": 29,
+      "per_start": 3.6,
+      "blanks": 6
+    },
+    {
+      "manager": "Torsten",
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "starts": 11,
+      "total": 41,
+      "per_start": 3.7,
+      "blanks": 7
+    },
+    {
+      "manager": "Frej",
+      "player": "Raya",
+      "club": "ARS",
+      "starts": 11,
+      "total": 42,
+      "per_start": 3.8,
+      "blanks": 5
+    },
+    {
+      "manager": "Phil",
+      "player": "Rogers",
+      "club": "CHE",
+      "starts": 8,
+      "total": 31,
+      "per_start": 3.9,
+      "blanks": 5
+    },
+    {
+      "manager": "Max",
+      "player": "Mbeumo",
+      "club": "MUN",
+      "starts": 12,
+      "total": 48,
+      "per_start": 4.0,
+      "blanks": 8
+    },
+    {
+      "manager": "Frej",
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "starts": 9,
+      "total": 36,
+      "per_start": 4.0,
+      "blanks": 6
+    },
+    {
+      "manager": "Dorian",
+      "player": "Tavernier",
+      "club": "BOU",
+      "starts": 8,
+      "total": 32,
+      "per_start": 4.0,
+      "blanks": 3
+    },
+    {
+      "manager": "Tommi",
+      "player": "Tavernier",
+      "club": "BOU",
+      "starts": 8,
+      "total": 32,
+      "per_start": 4.0,
+      "blanks": 3
+    },
+    {
+      "manager": "Pat",
+      "player": "Palmer",
+      "club": "CHE",
+      "starts": 15,
+      "total": 61,
+      "per_start": 4.1,
+      "blanks": 9
+    },
+    {
+      "manager": "Torsten",
+      "player": "Wirtz",
+      "club": "LIV",
+      "starts": 8,
+      "total": 33,
+      "per_start": 4.1,
+      "blanks": 2
+    },
+    {
+      "manager": "Tommi",
+      "player": "Raya",
+      "club": "ARS",
+      "starts": 9,
+      "total": 38,
+      "per_start": 4.2,
+      "blanks": 3
+    },
+    {
+      "manager": "Phil",
+      "player": "Gibbs-White",
+      "club": "NFO",
+      "starts": 10,
+      "total": 44,
+      "per_start": 4.4,
+      "blanks": 6
+    },
+    {
+      "manager": "Tommi",
+      "player": "Rogers",
+      "club": "CHE",
+      "starts": 10,
+      "total": 44,
+      "per_start": 4.4,
+      "blanks": 6
+    },
+    {
+      "manager": "Pat",
+      "player": "Rogers",
+      "club": "CHE",
+      "starts": 12,
+      "total": 54,
+      "per_start": 4.5,
+      "blanks": 7
+    },
+    {
+      "manager": "Frej",
+      "player": "Rogers",
+      "club": "CHE",
+      "starts": 12,
+      "total": 54,
+      "per_start": 4.5,
+      "blanks": 7
+    }
+  ]
+}

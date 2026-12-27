@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:18:31+00:00",
+  "generated_at": "2026-12-27T23:01:42+00:00",
   "teams": {
     "geese": {
       "name": "FPL Geese",
@@ -9194,9 +9194,9 @@
     "fixtures": [
       {
         "geese_player": "Max",
-        "geese_score": 71,
+        "geese_score": 72,
         "bbbsas_player": "Pat",
-        "bbbsas_score": 59,
+        "bbbsas_score": 60,
         "leader": "FPL Geese",
         "detail": {
           "shared_count": 4,
@@ -9241,6 +9241,15 @@
                 "multiplier": 1
               },
               {
+                "id": 4,
+                "name": "Gabriel",
+                "team": "ARS",
+                "pos": "DEF",
+                "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 453,
                 "name": "Barnes",
                 "team": "NEW",
@@ -9259,15 +9268,6 @@
                 "multiplier": 1
               },
               {
-                "id": 4,
-                "name": "Gabriel",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 1,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
                 "id": 366,
                 "name": "Wirtz",
                 "team": "LIV",
@@ -9277,9 +9277,9 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 29,
+            "diff_points": 30,
             "chip": null,
-            "bench_points": 14,
+            "bench_points": 15,
             "hit": 0
           },
           "bbbsas": {
@@ -9313,6 +9313,15 @@
                 "multiplier": 2
               },
               {
+                "id": 1,
+                "name": "Raya",
+                "team": "ARS",
+                "pos": "GKP",
+                "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 362,
                 "name": "Jacquet",
                 "team": "LIV",
@@ -9340,15 +9349,6 @@
                 "multiplier": 1
               },
               {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 1,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
                 "id": 95,
                 "name": "O.Dango",
                 "team": "BRE",
@@ -9358,9 +9358,9 @@
                 "multiplier": 1
               }
             ],
-            "diff_points": 29,
+            "diff_points": 30,
             "chip": null,
-            "bench_points": 6,
+            "bench_points": 7,
             "hit": 0
           }
         }
@@ -9369,7 +9369,7 @@
         "geese_player": "Phil",
         "geese_score": 64,
         "bbbsas_player": "Tommi",
-        "bbbsas_score": 67,
+        "bbbsas_score": 68,
         "leader": "Big Ben Brexit Sauce Appreciation Society",
         "detail": {
           "shared_count": 7,
@@ -9450,6 +9450,15 @@
                 "multiplier": 1
               },
               {
+                "id": 1,
+                "name": "Raya",
+                "team": "ARS",
+                "pos": "GKP",
+                "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 362,
                 "name": "Jacquet",
                 "team": "LIV",
@@ -9466,30 +9475,21 @@
                 "points": 2,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 1,
-                "name": "Raya",
-                "team": "ARS",
-                "pos": "GKP",
-                "points": 1,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 14,
+            "diff_points": 15,
             "chip": null,
-            "bench_points": 14,
+            "bench_points": 15,
             "hit": 0
           }
         }
       },
       {
         "geese_player": "Dorian",
-        "geese_score": 59,
+        "geese_score": 66,
         "bbbsas_player": "Frej",
-        "bbbsas_score": 61,
-        "leader": "Big Ben Brexit Sauce Appreciation Society",
+        "bbbsas_score": 62,
+        "leader": "FPL Geese",
         "detail": {
           "shared_count": 6,
           "same_captain": true,
@@ -9515,9 +9515,27 @@
                 "multiplier": 1
               },
               {
+                "id": 15,
+                "name": "Ødegaard",
+                "team": "ARS",
+                "pos": "MID",
+                "points": 6,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
                 "id": 566,
                 "name": "Silva",
                 "team": "BOU",
+                "pos": "DEF",
+                "points": 2,
+                "playing": true,
+                "multiplier": 1
+              },
+              {
+                "id": 4,
+                "name": "Gabriel",
+                "team": "ARS",
                 "pos": "DEF",
                 "points": 2,
                 "playing": true,
@@ -9531,27 +9549,9 @@
                 "points": 2,
                 "playing": true,
                 "multiplier": 1
-              },
-              {
-                "id": 4,
-                "name": "Gabriel",
-                "team": "ARS",
-                "pos": "DEF",
-                "points": 1,
-                "playing": true,
-                "multiplier": 1
-              },
-              {
-                "id": 15,
-                "name": "Ødegaard",
-                "team": "ARS",
-                "pos": "MID",
-                "points": 1,
-                "playing": true,
-                "multiplier": 1
               }
             ],
-            "diff_points": 14,
+            "diff_points": 20,
             "chip": null,
             "bench_points": 20,
             "hit": 0
@@ -9625,7 +9625,7 @@
         "geese_player": "Torsten",
         "geese_score": 65,
         "bbbsas_player": "Tej",
-        "bbbsas_score": 67,
+        "bbbsas_score": 68,
         "leader": "Big Ben Brexit Sauce Appreciation Society",
         "detail": {
           "shared_count": 6,
@@ -9690,7 +9690,7 @@
             ],
             "diff_points": 24,
             "chip": null,
-            "bench_points": 21,
+            "bench_points": 22,
             "hit": 0
           },
           "bbbsas": {
@@ -9746,21 +9746,21 @@
                 "name": "Raya",
                 "team": "ARS",
                 "pos": "GKP",
-                "points": 1,
+                "points": 2,
                 "playing": true,
                 "multiplier": 1
               }
             ],
-            "diff_points": 26,
+            "diff_points": 27,
             "chip": null,
-            "bench_points": 21,
+            "bench_points": 22,
             "hit": 0
           }
         }
       }
     ],
-    "provisional_geese": 1,
-    "provisional_bbbsas": 3,
-    "provisional_score": "1–3"
+    "provisional_geese": 2,
+    "provisional_bbbsas": 2,
+    "provisional_score": "2–2"
   }
 }

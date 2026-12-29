@@ -1,34 +1,35 @@
-*GW17 TEAMSHEET*
-FPL Geese 40–22 Big Brexit Sauce
+*GW18 TEAMSHEET*
+FPL Geese 42–24 Big Brexit Sauce
 FPL Geese lead by 18.
 
-*Max vs Pat*
-  H2H: Max leads 3–1
-  Form: Max WLW / Pat LWL
-  C: Haaland vs Palmer
-  Max only: N.Jackson, Calvert-Lewin, Verbruggen
-  Pat only: Raya, Van Hecke, Jacquet
+*Max vs Frej*
+  H2H: Max leads 4–0
+  Form: Max LWW / Frej WLL
+  C: Haaland vs B.Fernandes
+  Max only: Verbruggen, Ajer, Gabriel
+  Frej only: Lammens, Justin, Konsa
+  Frej plays Free Hit!
 
-*Phil vs Tommi*
-  H2H: Phil leads 2–1 (1 drawn)
-  Form: Phil WLW / Tommi LWL
+*Phil vs Tej*
+  H2H: level 2–2
+  Form: Phil LWL / Tej WLW
   C: both on Haaland — cancels out
-  Phil only: Donnarumma, Konsa, Silva
-  Tommi only: Calvert-Lewin, Raya, Jacquet
+  Phil only: Donnarumma, Konsa, Kayode
+  Tej only: Raya, De Cuyper, Van Hecke
 
-*Dorian vs Frej*
-  H2H: Frej leads 3–1
-  Form: Dorian WLW / Frej LWL
+*Dorian vs Pat*
+  H2H: Dorian leads 3–1
+  Form: Dorian LWW / Pat WLL
   C: both on Haaland — cancels out
   Dorian only: Silva, Gabriel, Vuskovic
-  Frej only: Jacquet, Van Hecke, Gibbs-White
+  Pat only: Hill, Van Hecke, Palmer
 
-*Torsten vs Tej*
-  H2H: Torsten leads 4–0
-  Form: Torsten WLW / Tej LWL
-  C: both on Haaland — cancels out
-  Torsten only: Verbruggen, Ajer, B.Fernandes
-  Tej only: N.Jackson, Raya, Vuskovic
+*Torsten vs Tommi*
+  H2H: Torsten leads 3–1
+  Form: Torsten LWL / Tommi WLW
+  C: B.Fernandes vs Haaland
+  Torsten only: Kinsky, Muharemović, Ajer
+  Tommi only: Raya, Justin, Hill
 
 *PINT DEBT*
   FPL Geese owe 1 round

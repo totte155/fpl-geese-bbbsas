@@ -1,35 +1,41 @@
-*GW18 TEAMSHEET*
-FPL Geese 42–24 Big Brexit Sauce
+*GW19 TEAMSHEET*
+FPL Geese 44–26 Big Brexit Sauce
 FPL Geese lead by 18.
 
-*Max vs Frej*
-  H2H: Max leads 4–0
-  Form: Max LWW / Frej WLL
-  C: Haaland vs B.Fernandes
-  Max only: Verbruggen, Ajer, Gabriel
-  Frej only: Lammens, Justin, Konsa
-  Frej plays Free Hit!
+*Max vs Tej*
+  H2H: Max leads 3–1
+  Form: Max WWL / Tej LWW
+  C: both on Wirtz — cancels out
+  Max only: Trafford, Manzambi, Barnes
+  Max plays Wildcard!
+  Tej only: Raya, Groß, Gibbs-White
 
-*Phil vs Tej*
+*Phil vs Frej*
   H2H: level 2–2
-  Form: Phil LWL / Tej WLW
-  C: both on Haaland — cancels out
-  Phil only: Donnarumma, Konsa, Kayode
-  Tej only: Raya, De Cuyper, Van Hecke
+  Form: Phil WLL / Frej LLW
+  C: both on Wirtz — cancels out
+  Phil only: Muharemović, Donnarumma, Konsa
+  Frej only: Justin, Raya, Jacquet
 
-*Dorian vs Pat*
-  H2H: Dorian leads 3–1
-  Form: Dorian LWW / Pat WLL
+*Dorian vs Tommi*
+  H2H: Tommi leads 2–1 (1 drawn)
+  Form: Dorian WWW / Tommi LWL
   C: both on Haaland — cancels out
-  Dorian only: Silva, Gabriel, Vuskovic
-  Pat only: Hill, Van Hecke, Palmer
+  Dorian only: De Cuyper, Barnes, Rogers
+  Dorian plays Wildcard!
+  Tommi only: Bogle, Gibbs-White, Ødegaard
+  Tommi plays Free Hit!
 
-*Torsten vs Tommi*
-  H2H: Torsten leads 3–1
-  Form: Torsten LWL / Tommi WLW
-  C: B.Fernandes vs Haaland
-  Torsten only: Kinsky, Muharemović, Ajer
-  Tommi only: Raya, Justin, Hill
+*Torsten vs Pat*
+  H2H: level 2–2
+  Form: Torsten WLW / Pat LLL
+  C: both on Haaland — cancels out
+  Torsten only: Muharemović, Verbruggen, Wirtz
+  Pat only: Raya, Silva, Palmer
+
+*FORM WATCH*
+  Dorian on a 3-week winning run
+  Pat has lost 3 in a row
 
 *PINT DEBT*
   FPL Geese owe 1 round
